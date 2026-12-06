@@ -3,498 +3,355 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tidyridge · AI WhatsApp Assistant, Websites &amp; Google Review Care for Local Businesses</title>
-<meta name="description" content="Tidyridge sets up AI WhatsApp assistants, premium websites and Google review care for salons, restaurants, clinics, gyms and shops across India. Set up remotely. Free demo.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Tidyridge · Never miss a customer again">
-<meta property="og:description" content="AI WhatsApp assistant, premium website and Google review care for local businesses. Set up remotely across India.">
-<meta property="og:url" content="https://tidyridge.in/">
-<meta name="theme-color" content="#0E1F1C">
+<title>Tidyridge · Your business never sleeps</title>
+<meta name="description" content="Tidyridge gives local businesses an AI WhatsApp assistant, a premium website and Google review care, so no customer goes unanswered. Set up remotely across India.">
+<meta name="theme-color" content="#07100E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232B6762'/%3E%3Crect x='9' y='17' width='4' height='7' rx='2' fill='%23BFE3DC'/%3E%3Crect x='14' y='13' width='4' height='11' rx='2' fill='%23E9D9C2'/%3E%3Crect x='19' y='8' width='4' height='16' rx='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a premium, calm agency for local businesses. Dark editorial hero, warm cream body.
-   LEAD CATCH: live chat demo, missed-money calculator, free Google audit, slide-in nudge, floating WhatsApp. */
-:root{
-  --night:#0E1F1C; --night-2:#152B27; --teal:#2B6762; --teal-2:#3E8A83; --mint:#BFE3DC;
-  --cream:#F5F0E7; --paper:#FFFCF7; --ink:#18201D; --soft:#5E6762; --line:#E4DCCD;
-  --amber:#E2A55B; --wa:#25D366;
-  --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
-  --r:20px;
-}
+/* VOICE: cinematic, quiet confidence. A story told while you scroll.
+   NEW ELEMENTS: rotating-word hero with drifting notifications, sticky scroll story, Google before/after drag slider, stacking service cards, glowing pricing. */
+:root{--bg:#07100E;--bg2:#0C1A17;--line:rgba(255,255,255,.1);--txt:#EDEFEA;--soft:rgba(237,239,234,.62);--mint:#7FE0C8;--gold:#F0B866;--wa:#25D366;
+ --serif:"Instrument Serif",Georgia,serif;--sans:"Space Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--cream);color:var(--ink);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{background:var(--bg);color:var(--txt);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-.wrap{max-width:1180px;margin:auto;padding:0 max(5vw,20px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 15.5px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-wa{background:var(--wa);color:#06281a;box-shadow:0 14px 30px -14px rgba(37,211,102,.8)}
-.btn-light{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.btn-light:hover{background:rgba(255,255,255,.16)}
-.btn-dark{background:var(--night);color:#fff}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn-ghost:hover{border-color:var(--ink)}
-.wa-ic{width:20px;height:20px;flex:none}
-.kick{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
-.sec{padding:clamp(72px,10vw,128px) 0}
-.sec h2{font-size:clamp(36px,5.2vw,62px)}
-.lede{color:var(--soft);font-size:18px;max-width:56ch;margin-top:16px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+em{font-style:italic;color:var(--mint)}
+.wrap{max-width:1200px;margin:auto;padding:0 max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:600 15.5px var(--sans);text-decoration:none;border:1px solid var(--line);cursor:pointer;color:var(--txt);background:rgba(255,255,255,.04);transition:background .2s,transform .2s}
+.btn:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#032414;box-shadow:0 0 40px -6px rgba(37,211,102,.55)}
+.btn.wa:hover{background:#3ae07a}
+.btn svg{width:20px;height:20px}
+.label{font:500 12.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.label:before{content:"";width:28px;height:1px;background:var(--gold)}
+.sec{padding:clamp(90px,12vw,160px) 0}
+.sec h2{font-size:clamp(44px,6.5vw,88px)}
+.lede{color:var(--soft);font-size:19px;max-width:56ch;margin-top:22px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}.rv.on{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
-header.solid{background:rgba(14,31,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 23px var(--serif)}
-.links{display:flex;gap:28px;font-size:14.5px;font-weight:500}
-.links a{color:rgba(255,255,255,.82);text-decoration:none}.links a:hover{color:#fff}
-.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+header.s{background:rgba(7,16,14,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:10px;font:400 28px var(--serif);text-decoration:none}
+.links{display:flex;gap:30px;font-size:14.5px;color:var(--soft)}.links a{text-decoration:none}.links a:hover{color:var(--txt)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14.5px}
 @media(max-width:900px){.links{display:none}}
-@media(max-width:480px){.nav .btn span{display:none}.nav .btn{padding:0 14px}}
 
 /* hero */
-.hero{background:radial-gradient(70% 60% at 85% 10%,rgba(62,138,131,.45),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(226,165,91,.18),transparent 70%),var(--night);color:#fff;padding:150px 0 90px;position:relative;overflow:hidden}
-.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-@media(max-width:940px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:120px}}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:13.5px;color:rgba(255,255,255,.9)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.25);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
-.hero h1{font-size:clamp(44px,6vw,78px);margin:22px 0 22px}
-.hero h1 em{font-style:italic;font-weight:400;color:var(--mint)}
-.hero p.sub{font-size:19px;color:rgba(255,255,255,.78);max-width:52ch}
-.hcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
-.stats b{display:block;font:600 30px var(--serif);color:#fff}
-.stats span{font-size:13.5px;color:rgba(255,255,255,.65)}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero:before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(43,103,98,.45),transparent 62%);filter:blur(10px)}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.hero h1{font-size:clamp(56px,10vw,150px);line-height:.92}
+.rot{display:inline-block;color:var(--mint);font-style:italic;min-width:4.5ch;transition:opacity .4s,transform .4s}
+.rot.out{opacity:0;transform:translateY(20px)}
+.hero p{color:var(--soft);font-size:20px;max-width:620px;margin:30px auto 0}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.notifs{position:absolute;inset:0;z-index:1;pointer-events:none}
+.nt{position:absolute;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;font-size:13.5px;color:var(--txt);animation:float 9s ease-in-out infinite;white-space:nowrap}
+.nt i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+.nt b{display:block;font-weight:600}.nt small{color:var(--soft)}
+@keyframes float{50%{transform:translateY(-14px)}}
+@media(max-width:820px){.nt{display:none}}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.scroll:after{content:"";display:block;width:1px;height:40px;background:linear-gradient(var(--soft),transparent);margin:10px auto 0}
 
-/* phone */
-.phone{width:min(360px,100%);margin:auto;background:#0b1513;border-radius:44px;padding:12px;box-shadow:0 50px 100px -40px rgba(0,0,0,.8);outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
-.screen{background:#ECE5DD;border-radius:34px;overflow:hidden;height:560px;display:flex;flex-direction:column}
-.wa-top{background:#075E54;color:#fff;padding:16px 16px 12px;display:flex;gap:12px;align-items:center}
-.wa-top .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f3c6a5,#d98c6a);display:grid;place-items:center;font-weight:700;color:#5b2a17}
-.wa-top b{display:block;font-size:15px}.wa-top small{font-size:12px;opacity:.85}
-.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;color:#111}
-.msg{max-width:82%;padding:8px 11px 6px;border-radius:12px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.12);animation:pop .35s ease}
-.msg small{display:block;text-align:right;font-size:10.5px;color:#667;margin-top:2px}
-.msg.mi{background:#fff;align-self:flex-start;border-top-left-radius:2px}
-.msg.mo{background:#DCF8C6;align-self:flex-end;border-top-right-radius:2px}
-.msg .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.msg .opts span{border:1px solid #34B7F1;color:#0b7fb5;border-radius:999px;padding:2px 9px;font-size:12.5px}
-.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:#9aa;animation:blink 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes blink{50%{opacity:.25}}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
-.badge-float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;font-size:13px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);display:flex;gap:10px;align-items:center}
-.badge-float b{display:block;font-size:14px}
-.phone-wrap{position:relative}
-.bf1{left:-18px;top:90px}.bf2{right:-14px;top:190px}
-@media(max-width:520px){.bf1{left:0}.bf2{display:none}}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media(max-width:900px){.story{grid-template-columns:1fr}.stick{display:none}}
+.steps .st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.steps .st.act{opacity:1}
+.st .clock{font:400 28px var(--serif);color:var(--gold)}
+.st h3{font-size:clamp(36px,4.6vw,60px);margin:14px 0 18px}
+.st p{color:var(--soft);font-size:18px;max-width:46ch}
+@media(max-width:900px){.steps .st{min-height:auto;padding:40px 0;opacity:1}}
+.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.ph{width:340px;height:600px;border-radius:46px;background:#000;padding:12px;box-shadow:0 0 0 1px var(--line),0 60px 120px -40px rgba(0,0,0,.9),0 0 120px -40px rgba(127,224,200,.35)}
+.scr{height:100%;border-radius:36px;overflow:hidden;background:#0B141A;display:flex;flex-direction:column}
+.scr .top{background:#1F2C33;padding:16px;display:flex;gap:10px;align-items:center;font-size:14px}
+.scr .top .a{width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#2a1a08;font-weight:700}
+.scr .top small{display:block;color:#8696a0;font-size:12px}
+.feed{flex:1;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.bub{max-width:84%;padding:8px 11px;border-radius:10px;font-size:13.5px;line-height:1.4;animation:pop .4s ease}
+.bub.c{background:#202C33;align-self:flex-start}.bub.t{background:#005C4B;align-self:flex-end}
+.bub small{display:block;text-align:right;font-size:10px;color:#8696a0;margin-top:2px}
+.card-g{background:#fff;color:#202124;border-radius:12px;padding:12px;font-size:13px}
+.card-g b{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
 
-/* marquee */
-.strip{background:var(--teal);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0}
-.strip div{display:inline-flex;gap:44px;animation:mq 30s linear infinite;font:400 24px var(--serif);font-style:italic}
-.strip span:before{content:"✦";font-style:normal;margin-right:44px;font-size:14px;vertical-align:middle;color:var(--amber)}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* before / after */
+.ba{position:relative;margin-top:56px;border-radius:24px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y;max-width:980px}
+.ba .pane{background:#fff;color:#202124;height:100%}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:700px){.gcols{grid-template-columns:1fr}}
+.gp{padding:56px clamp(18px,3vw,30px) clamp(18px,3vw,30px);font:400 14.5px/1.5 Arial,system-ui,sans-serif;min-height:440px;height:100%}
+.gp h4{font:400 22px Arial,sans-serif;margin-bottom:4px}
+.gp .rt{display:flex;align-items:center;gap:8px;font-size:14px;color:#70757a;margin-bottom:12px}
+.gp .rt b{color:#202124}
+.gp .rt .s{color:#FBBC04;letter-spacing:1px}
+.gp .row{display:flex;gap:10px;margin:8px 0;font-size:14px}
+.gp .row span:first-child{width:22px;text-align:center}
+.gp .miss{color:#c5221f}
+.gp .imgs{display:flex;gap:6px;margin:12px 0}
+.gp .imgs div{flex:1;height:70px;border-radius:8px}
+.gp .rv2{border-top:1px solid #eee;padding-top:10px;margin-top:10px;font-size:13.5px}
+.gp .own{background:#f1f3f4;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px}
+.gp .own b{font-size:12px}
+.before{filter:grayscale(.15)}
+.after-layer{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
 
-/* calculator */
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
-@media(max-width:900px){.calc{grid-template-columns:1fr}}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px}
-.field{margin-bottom:24px}
-.field label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:10px}
-.field label output{font:600 18px var(--serif);color:var(--teal)}
-input[type=range]{width:100%;accent-color:var(--teal);height:28px}
-select,input[type=text]{width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font:500 16px var(--sans);color:var(--ink)}
-select:focus,input[type=text]:focus{outline:none;border-color:var(--teal)}
-.result{background:var(--night);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.result:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(226,165,91,.35),transparent 70%);right:-120px;top:-120px}
-.result .lost{font:600 clamp(48px,7vw,78px)/1 var(--serif);color:var(--amber);margin:12px 0 8px}
-.result p{color:rgba(255,255,255,.75)}
-.result .save{margin:22px 0 26px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.07);font-size:15px}
-.result .save b{color:var(--mint)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold);transform:translateX(-1px);cursor:ew-resize}
+.handle:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--gold);color:#2a1a08;display:grid;place-items:center;font-size:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tagb,.taga{position:absolute;top:14px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;z-index:3}
+.tagb{left:14px;background:#202124;color:#fff}.taga{right:14px;background:var(--gold);color:#2a1a08}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4}
 
-/* bento services */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:48px}
-.b{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.b:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(14,31,28,.45)}
-.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 4}
-@media(max-width:900px){.b1,.b2,.b3,.b4{grid-column:span 6}}
-.b .tag{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.b h3{font-size:clamp(26px,3vw,34px);margin:10px 0 10px}
-.b p{color:var(--soft);max-width:46ch}
-.b .price{margin-top:18px;font-weight:700;font-size:15px}
-.b .price span{color:var(--soft);font-weight:500}
-.b.dark{background:var(--night);color:#fff;border-color:transparent}
-.b.dark p,.b.dark .price span{color:rgba(255,255,255,.72)}.b.dark .tag{color:var(--amber)}
-.mini-chat{display:flex;flex-direction:column;gap:8px;margin-top:22px;max-width:420px}
-.mini-chat div{padding:9px 13px;border-radius:12px;font-size:14px;max-width:80%}
-.mini-chat .q{background:#fff;border:1px solid var(--line);align-self:flex-start}
-.mini-chat .a{background:#DCF8C6;align-self:flex-end}
-.browser{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.browser .bar{height:26px;background:#f1ece3;display:flex;gap:6px;align-items:center;padding:0 10px}
-.browser .bar i{width:8px;height:8px;border-radius:50%;background:#d8cfc0}
-.browser .pg{height:120px;background:linear-gradient(160deg,#2a160c,#b5532a);display:flex;align-items:flex-end;padding:14px;color:#fff;font:italic 600 22px var(--serif)}
-.stars{color:var(--amber);font-size:20px;letter-spacing:2px;margin-top:22px}
-.reply{margin-top:10px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--soft)}
-.reply b{color:var(--ink);font-size:13px}
-.inc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.inc span{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:14px}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;counter-reset:s}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
-.step{border-top:2px solid var(--ink);padding-top:22px}
-.step:before{counter-increment:s;content:"0" counter(s);font:400 54px/1 var(--serif);font-style:italic;color:var(--teal);display:block;margin-bottom:14px}
-.step h3{font-size:26px;margin-bottom:8px}
-.step p{color:var(--soft)}
-
-/* sample */
-.sample{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,5vw,56px)}
-@media(max-width:860px){.sample{grid-template-columns:1fr}}
-.sample .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.shot{aspect-ratio:3/4;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font:600 20px/1.1 var(--serif)}
-.shot small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
-.s1{background:linear-gradient(170deg,#3b2a20 0%,#a8704f 100%)}.s2{background:linear-gradient(170deg,#0b0b0b,#2b2f12);color:#d4ff3a;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.s3{background:linear-gradient(170deg,#0f3b37,#0f8b80)}.s4{background:linear-gradient(170deg,#2a160c,#b5532a);font-style:italic}
+/* stacking services */
+.stack{margin-top:60px;display:grid;gap:26px}
+.sc{position:sticky;top:110px;min-height:360px;border-radius:28px;padding:clamp(28px,4vw,52px);border:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;box-shadow:0 -30px 60px -30px rgba(0,0,0,.8)}
+@media(max-width:820px){.sc{grid-template-columns:1fr;position:relative;top:0}}
+.sc:nth-child(1){background:linear-gradient(140deg,#0F2622,#12322C)}
+.sc:nth-child(2){background:linear-gradient(140deg,#1D1A12,#2D2616);top:130px}
+.sc:nth-child(3){background:linear-gradient(140deg,#13182A,#1C2340);top:150px}
+.sc:nth-child(4){background:linear-gradient(140deg,#2B6762,#1A4A45);top:170px}
+.sc .n{font:400 18px var(--serif);color:var(--gold)}
+.sc h3{font-size:clamp(38px,4.6vw,62px);margin:12px 0 16px}
+.sc p{color:var(--soft);font-size:18px;max-width:48ch}
+.sc .pr{margin-top:22px;font-size:16px}.sc .pr b{font:400 30px var(--serif);color:var(--txt);margin-right:6px}
+.sc .vis{font:400 clamp(90px,14vw,180px)/1 var(--serif);text-align:center;color:rgba(255,255,255,.12);font-style:italic}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
 @media(max-width:1000px){.plans{grid-template-columns:1fr 1fr}}@media(max-width:560px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;position:relative}
-.plan h3{font:700 17px var(--sans);letter-spacing:0}
-.plan .amt{font:600 42px/1 var(--serif);margin:16px 0 4px}
-.plan .amt small{font:500 14px var(--sans);color:var(--soft);margin-left:4px}
-.plan .then{color:var(--soft);font-size:14.5px}
-.plan ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:9px;font-size:15px}
-.plan li:before{content:"✓";color:var(--teal);font-weight:800;margin-right:9px}
-.plan .btn{margin-top:auto;min-height:46px;padding:0 16px;white-space:nowrap}
-.plan.best{background:var(--night);color:#fff;border-color:transparent;box-shadow:0 40px 80px -40px rgba(14,31,28,.7)}
-.plan.best .amt small,.plan.best .then{color:rgba(255,255,255,.7)}.plan.best li:before{color:var(--amber)}
-.ribbon{position:absolute;top:-13px;left:24px;background:var(--amber);color:#2a1a08;font:800 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
-.offer{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:18px 24px;border-radius:16px;background:#fff6e8;border:1px dashed var(--amber)}
-.offer b{color:#9a5a17}
+.p{border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;background:rgba(255,255,255,.025);position:relative;cursor:pointer;transition:opacity .9s ease,transform .35s ease,border-color .3s,box-shadow .35s,background .3s}
 
-/* audit */
-.audit{background:radial-gradient(60% 80% at 100% 0%,rgba(62,138,131,.5),transparent 70%),var(--night);color:#fff;border-radius:32px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-@media(max-width:900px){.audit{grid-template-columns:1fr}}
-.audit h2{font-size:clamp(34px,4.6vw,54px)}
-.audit .kick{color:var(--amber)}
-.audit ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px;color:rgba(255,255,255,.82)}
-.audit li:before{content:"→";color:var(--amber);margin-right:10px}
-.audit form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px;display:grid;gap:12px}
-.audit form label{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.8)}
-.audit small{color:rgba(255,255,255,.6);font-size:13px}
+.p h3{font:500 16px var(--sans);letter-spacing:0;color:var(--soft)}
+.p .amt{font:400 54px/1 var(--serif);margin:18px 0 6px}
+.p .amt small{font:400 14px var(--sans);color:var(--soft);margin-left:4px}
+.p .th{color:var(--soft);font-size:14.5px}
+.p ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px;font-size:15px}
+.p li{display:flex;gap:10px}.p li:before{content:"—";color:var(--gold)}
+.p .btn{margin-top:auto;min-height:48px}
 
-/* faq */
-.faq{max-width:820px;margin-top:40px}
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:600 21px var(--serif)}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:400 28px/1 var(--sans);color:var(--teal);transition:transform .2s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--soft);margin-top:12px;max-width:64ch}
+.p.best h3{color:var(--gold)}
+.p:hover,.p.sel{transform:translateY(-8px);border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(140deg,var(--gold),var(--mint)) border-box;box-shadow:0 0 90px -30px rgba(240,184,102,.55)}
+.p.sel{box-shadow:0 0 0 1px rgba(240,184,102,.25),0 30px 90px -30px rgba(240,184,102,.6)}
+.p.sel h3{color:var(--gold)}
+.plans.chosen .p:not(.sel):not(:hover){opacity:.62}
+.p .btn{transition:background .25s,color .25s,border-color .25s,transform .2s}
+.p.sel .btn{background:var(--wa);border-color:var(--wa);color:#032414;box-shadow:0 0 40px -6px rgba(37,211,102,.55)}
+.p .pick{position:absolute;top:-13px;right:20px;background:var(--gold);color:#2a1a08;font:700 12px var(--sans);letter-spacing:.06em;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .25s,transform .25s}
+.p.sel .pick{opacity:1;transform:none}
+.p .tagv{position:absolute;top:-13px;left:20px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--txt);font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.p:not(.sel) .btn.wa{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--txt);box-shadow:none}
+.p .btn{white-space:nowrap;padding:0 18px}
+.pnote{text-align:center;margin-top:22px;color:var(--soft);font-size:15px;min-height:24px}
+.pnote b{color:var(--gold)}
+.offer{margin-top:28px;color:var(--soft);text-align:center}
+.offer b{color:var(--txt)}
 
-/* footer */
-footer{background:var(--night);color:rgba(255,255,255,.7);padding:72px 0 110px;margin-top:40px}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
-footer h3{font-size:clamp(30px,4vw,46px);color:#fff;margin-bottom:22px}
-footer h4{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
-footer .col a{display:block;text-decoration:none;margin:7px 0;font-size:15px}footer .col a:hover{color:#fff}
-.fine{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* audit + founder */
+.final{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:900px){.final{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4vw,48px);background:rgba(255,255,255,.025)}
+.panel h3{font-size:clamp(34px,4vw,50px);margin-bottom:14px}
+.panel p{color:var(--soft)}
+form{display:grid;gap:12px;margin-top:24px}
+input[type=text],select{min-height:54px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);padding:0 16px;font:400 16px var(--sans)}
+select option{color:#111}
+input::placeholder{color:rgba(237,239,234,.4)}
+input:focus,select:focus{outline:none;border-color:var(--mint)}
+.quote{font:400 clamp(26px,2.8vw,34px)/1.3 var(--serif);font-style:italic;margin:6px 0 22px}
+.sig{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:15px}
+.sig span{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#2a1a08;display:grid;place-items:center;font:400 22px var(--serif)}
 
-/* floating + nudge */
-.fab{position:fixed;right:20px;bottom:20px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 16px 34px -12px rgba(0,0,0,.45);animation:pulse 2.4s infinite}
-.fab svg{width:32px;height:32px;color:#fff}
-.nudge{position:fixed;left:20px;bottom:20px;z-index:49;width:min(360px,calc(100vw - 110px));background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;box-shadow:0 30px 60px -24px rgba(14,31,28,.5);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.nudge.show{transform:none}
-.nudge b{font:600 19px/1.2 var(--serif);display:block;margin-bottom:6px;padding-right:20px}
-.nudge p{font-size:14px;color:var(--soft);margin-bottom:14px}
-.nudge .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--soft);min-width:32px;min-height:32px}
-.nudge .btn{min-height:44px;font-size:14px;width:100%}
+/* faq + footer */
+.faq{max-width:860px;margin-top:40px}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font:400 26px var(--serif)}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font:300 26px var(--sans);color:var(--gold);transition:transform .2s}details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--soft);margin-top:12px}
+footer{padding:120px 0 110px;text-align:center;border-top:1px solid var(--line);position:relative;overflow:hidden}
+footer:before{content:"";position:absolute;width:700px;height:400px;left:50%;bottom:-200px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(37,211,102,.25),transparent 65%)}
+footer h2{font-size:clamp(50px,9vw,130px);position:relative}
+footer .btn{margin-top:36px;position:relative}
+.fl{margin-top:60px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--soft);position:relative}
+.fl a{text-decoration:none}.fl a:hover{color:var(--txt)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 0 40px -6px rgba(37,211,102,.7)}
+.fab svg{width:30px;height:30px;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.amb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.amb .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:30px 30px;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 25%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 25%,transparent 80%)}
+.amb .lines{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 140px,rgba(127,224,200,.035) 140px 141px)}
+.amb i{position:absolute;border-radius:50%;filter:blur(120px);animation:orb 26s ease-in-out infinite alternate}
+.amb i:nth-child(1){width:560px;height:560px;background:rgba(43,103,98,.55);left:-180px;top:10vh}
+.amb i:nth-child(2){width:480px;height:480px;background:rgba(240,184,102,.16);right:-160px;top:45vh;animation-delay:-9s}
+.amb i:nth-child(3){width:420px;height:420px;background:rgba(127,224,200,.14);left:35%;top:85vh;animation-delay:-16s}
+@keyframes orb{to{transform:translate(120px,-80px) scale(1.2)}}
+html{background:var(--bg)}body{background:transparent}
+.sec{position:relative}
+.sec + .sec:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,90vw);height:1px;background:linear-gradient(90deg,transparent,var(--line),rgba(240,184,102,.25),var(--line),transparent)}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px 2px rgba(127,224,200,.6);animation:tw 4s ease-in-out infinite;opacity:.0}
+@keyframes tw{50%{opacity:.9}}
 </style>
 </head>
 <body>
-
+<div class="amb" aria-hidden="true"><div class="lines"></div><div class="dots"></div><i></i><i></i><i></i><div id="sparks"></div></div>
+<div class="grain" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol></svg>
 
 <header id="hdr"><div class="wrap nav">
-  <a class="brand" href="#top">
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2B6762"/><rect x="9" y="17" width="4" height="7" rx="2" fill="#BFE3DC"/><rect x="14" y="13" width="4" height="11" rx="2" fill="#E9D9C2"/><rect x="19" y="8" width="4" height="16" rx="2" fill="#fff"/></svg>
-    Tidyridge
-  </a>
-  <nav class="links"><a href="#calculator">Calculator</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#audit">Free audit</a></nav>
-  <a class="btn btn-wa" data-wa="Hi Tidyridge! I'd like a free demo for my business." target="_blank" rel="noopener"><svg class="wa-ic"><use href="#wa"/></svg><span>Free demo</span></a>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2B6762"/><rect x="9" y="17" width="4" height="7" rx="2" fill="#7FE0C8"/><rect x="14" y="13" width="4" height="11" rx="2" fill="#F0B866"/><rect x="19" y="8" width="4" height="16" rx="2" fill="#fff"/></svg>Tidyridge</a>
+  <nav class="links"><a href="#story">How it works</a><a href="#reviews">Results</a><a href="#services">Services</a><a href="#pricing">Pricing</a></nav>
+  <a class="btn wa" data-wa="Hi Tidyridge! I'd like a free demo for my business." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Book a demo</a>
 </div></header>
 
 <section class="hero" id="top">
-  <div class="wrap grid">
-    <div>
-      <span class="pill"><i></i>Taking 5 launch clients this month</span>
-      <h1>Every customer answered. <em>Even at 2&nbsp;am.</em></h1>
-      <p class="sub">An AI WhatsApp assistant that replies in seconds and books customers for you, a premium website, and a Google profile that wins trust. For salons, restaurants, clinics, gyms and shops, set up remotely anywhere in India.</p>
-      <div class="hcta">
-        <a class="btn btn-wa" data-wa="Hi Tidyridge! I'd like a free demo for my business." target="_blank" rel="noopener"><svg class="wa-ic"><use href="#wa"/></svg>Chat with us on WhatsApp</a>
-        <a class="btn btn-light" href="#calculator">What am I losing? →</a>
-      </div>
-      <div class="stats">
-        <div><b>&lt; 5 sec</b><span>reply time, day or night</span></div>
-        <div><b>4</b><span>services, one team</span></div>
-        <div><b>100%</b><span>remote setup</span></div>
-      </div>
-    </div>
-    <div class="phone-wrap rv">
-      <div class="phone"><div class="screen">
-        <div class="wa-top"><div class="av">G</div><div><b>Glow Studio · Salon</b><small id="status">online</small></div></div>
-        <div class="chat" id="chat" aria-live="polite"></div>
-      </div></div>
-      <div class="badge-float bf1">📅<div><b>Booking confirmed</b>Sat · 11:30 am</div></div>
-      <div class="badge-float bf2">⭐<div><b>New 5★ review</b>reply drafted</div></div>
+  <div class="notifs" aria-hidden="true">
+    <div class="nt" style="left:5%;top:22%"><i>💬</i><div><b>New booking · 11:47 pm</b><small>Hair spa, Saturday 11:30</small></div></div>
+    <div class="nt" style="right:6%;top:18%;animation-delay:-3s"><i>⭐</i><div><b>5★ review replied</b><small>"Best biryani in town!"</small></div></div>
+    <div class="nt" style="left:8%;bottom:20%;animation-delay:-5s"><i>🦷</i><div><b>Appointment confirmed</b><small>Dr. available 6:00 pm</small></div></div>
+    <div class="nt" style="right:4%;bottom:24%;animation-delay:-1.5s"><i>🏋️</i><div><b>Free trial booked</b><small>Tomorrow, 7:00 am</small></div></div>
+  </div>
+  <div class="wrap">
+    <div class="label" style="justify-content:center">WhatsApp automation · Websites · Reputation care</div>
+    <h1>Your <span class="rot" id="rot">salon</span><br>never sleeps.</h1>
+    <p>Customers make up their minds in minutes, often after you've closed for the day. Tidyridge answers every enquiry instantly, turns Google searches into bookings and keeps your reputation working for you, around the clock.</p>
+    <div class="hcta">
+      <a class="btn wa" data-wa="Hi Tidyridge! I'd like a free demo for my business." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Book your free demo</a>
+      <a class="btn" href="#story">See how it works</a>
     </div>
   </div>
+  <div class="scroll">Scroll</div>
 </section>
 
-<div class="strip" aria-hidden="true"><div id="strip"></div></div>
-
-<section class="sec" id="calculator"><div class="wrap">
-  <div class="rv"><div class="kick">The missed-enquiry calculator</div>
-  <h2>How much are unanswered messages costing you?</h2>
-  <p class="lede">Most customers message two or three businesses and book whoever replies first. Move the sliders to see what slow replies could cost you every month.</p></div>
-  <div class="calc rv">
-    <div class="card">
-      <div class="field"><label for="biz">Your business</label>
-        <select id="biz"><option value="800">Salon / beauty parlour</option><option value="600">Restaurant / café</option><option value="1200">Clinic</option><option value="1500">Gym / studio</option><option value="700">Shop / other</option></select></div>
-      <div class="field"><label for="enq">Enquiries per day <output id="enqO">10</output></label><input type="range" id="enq" min="2" max="60" value="10"></div>
-      <div class="field"><label for="miss">Replied late or never <output id="missO">30%</output></label><input type="range" id="miss" min="5" max="80" step="5" value="30"></div>
-      <div class="field" style="margin-bottom:0"><label for="val">Average customer bill <output id="valO">₹800</output></label><input type="range" id="val" min="100" max="5000" step="50" value="800"></div>
-    </div>
-    <div class="card result">
-      <div style="position:relative">
-        <p>You could be losing about</p>
-        <div class="lost" id="lost">₹0</div>
-        <p>every month to enquiries nobody answered in time.*</p>
-        <div class="save">If our assistant wins back even <b>half</b> of these, that's <b id="gain">₹0</b> extra per month, against a plan from <b>₹999/month</b>.</div>
-      </div>
-      <div style="position:relative">
-        <a class="btn btn-wa" id="calcBtn" target="_blank" rel="noopener" style="width:100%"><svg class="wa-ic"><use href="#wa"/></svg>Stop losing customers: free demo</a>
-        <p style="font-size:12px;margin-top:12px;color:rgba(255,255,255,.5)">*Estimate assuming half of missed enquiries would have booked. Your numbers will differ.</p>
-      </div>
-    </div>
+<section class="sec" id="story" style="padding-top:40px"><div class="wrap story">
+  <div class="steps">
+    <div class="st act" data-s="0"><div class="clock">10:47 pm</div><h3>One customer. <em>Three</em> salons.</h3><p>It's late. She wants a Saturday appointment and has messaged three salons. Two are closed for the night, and their replies will arrive tomorrow, long after she has decided.</p></div>
+    <div class="st" data-s="1"><div class="clock">10:47 pm · 4 seconds later</div><h3>Yours replies <em>in seconds.</em></h3><p>Prices, available slots and a warm, professional tone in your business's own voice. It works like your best receptionist, without breaks, holidays or missed calls.</p></div>
+    <div class="st" data-s="2"><div class="clock">10:48 pm</div><h3>The booking is <em>yours.</em></h3><p>Confirmed, reminder scheduled, details waiting in your WhatsApp. You won the customer while your competitors were offline.</p></div>
+    <div class="st" data-s="3"><div class="clock">Next day</div><h3>She leaves <em>five stars.</em></h3><p>We respond on Google within hours, so the next person searching sees a business that is attentive, active and clearly worth choosing.</p></div>
   </div>
+  <div class="stick"><div class="ph"><div class="scr">
+    <div class="top"><div class="a">G</div><div>Glow Studio<small id="st-s">online</small></div></div>
+    <div class="feed" id="feed"></div>
+  </div></div></div>
+</div></section>
+
+<section class="sec" id="reviews" style="padding-top:0"><div class="wrap">
+  <div class="rv"><div class="label">Review Care, before and after</div><h2>Same business. <em>Different first impression.</em></h2>
+  <p class="lede">Drag the slider. Before anyone picks up the phone, your Google profile has already made its first impression. Here is the difference we make.</p></div>
+  <div class="ba rv" id="ba">
+    <div class="pane before"><div class="gp"><div class="gcols"><div><h4>Glow Studio</h4><div class="rt"><b>3.8</b><span class="s">★★★★☆</span>(23) · Beauty salon</div><div class="row"><span>🕒</span><span class="miss">Hours not added</span></div><div class="row"><span>📞</span><span class="miss">No phone or WhatsApp listed</span></div><div class="row"><span>🌐</span><span class="miss">No website</span></div><div class="imgs"><div style="background:#e8e8e8"></div><div style="background:#efefef"></div><div style="background:#f4f4f4"></div></div><div class="row"><span>📷</span><span>2 photos · last post 14 months ago</span></div><div class="row"><span>💬</span><span>Review replies: <b class="miss">0%</b></span></div></div>
+      <div><div class="rv2" style="border:0;margin:0;padding:0"><b>Ravi K.</b> ★★☆☆☆<br>Called twice, nobody picked up.<div class="own" style="color:#c5221f">No reply from owner</div></div><div class="rv2"><b>Meena S.</b> ★★★★★<br>Lovely haircut!<div class="own" style="color:#c5221f">No reply from owner</div></div><div style="margin-top:14px"><div class="card-g" style="border:1px dashed #ddd;color:#999">No posts or offers</div></div></div></div></div></div>
+    <div class="after-layer" id="after"><div class="pane"><div class="gp"><div class="gcols"><div><h4>Glow Studio</h4><div class="rt"><b>4.7</b><span class="s">★★★★★</span>(61) · Beauty salon</div><div class="row"><span>🕒</span><span style="color:#188038">Open · Closes 9 pm</span></div><div class="row"><span>💬</span><span>Book on WhatsApp</span></div><div class="row"><span>🌐</span><span style="color:#1a0dab">glowstudio.in</span></div><div class="imgs"><div style="background:linear-gradient(135deg,#a8704f,#e9c7a8)"></div><div style="background:linear-gradient(135deg,#3b2a20,#a8704f)"></div><div style="background:linear-gradient(135deg,#d9b38c,#f4e1cc)"></div></div><div class="row"><span>📷</span><span>48 photos · last post 2 days ago</span></div><div class="row"><span>💬</span><span>Review replies: <b style="color:#188038">100%</b></span></div></div>
+      <div><div class="rv2" style="border:0;margin:0;padding:0"><b>Ravi K.</b> ★★☆☆☆<br>Called twice, nobody picked up.<div class="own"><b>Owner reply:</b> So sorry, Ravi! You can now book 24/7 on WhatsApp. Your next visit has 10% off 🙏</div></div><div class="rv2"><b>Meena S.</b> ★★★★★<br>Lovely haircut!<div class="own"><b>Owner reply:</b> Thank you, Meena! See you next month 💛</div></div><div style="margin-top:14px"><div class="card-g" style="border:1px solid #eee"><b>🎉 Festive offer</b>Bridal packages from ₹9,999. Book on WhatsApp.</div></div></div></div></div></div></div>
+    <span class="tagb">Before</span><span class="taga">With Tidyridge</span>
+    <div class="handle" id="handle"></div>
+    <input type="range" min="0" max="100" value="50" id="baR" aria-label="Compare before and after">
+  </div>
+  <p class="lede" style="font-size:14px">Illustrative example.</p>
 </div></section>
 
 <section class="sec" id="services" style="padding-top:0"><div class="wrap">
-  <div class="rv"><div class="kick">What we do</div><h2>Four services. One goal: more customers.</h2>
-  <p class="lede">Take one, or let us run all of it. Every setup is built and checked by a real person before it goes live.</p></div>
-  <div class="bento">
-    <div class="b b1 rv"><span class="tag">WhatsApp AI assistant</span><h3>Replies, books and follows up, 24/7</h3>
-      <p>Answers prices, timings and location instantly, takes bookings or orders, and hands the chat to you whenever a person is needed.</p>
-      <div class="mini-chat"><div class="q">Do you have a slot for a haircut tomorrow evening?</div><div class="a">Yes! 5:30 pm or 7:00 pm are free. Shall I book one for you? 💇</div></div>
-      <div class="price">₹2,999 setup <span>+ ₹999 / month</span></div></div>
-    <div class="b b2 rv"><span class="tag">Premium website</span><h3>A site that looks like a brand</h3>
-      <p>Fast, mobile-first, with your menu or services, gallery, Maps and a one-tap WhatsApp button.</p>
-      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="pg">Spice Route Kitchen</div></div>
-      <div class="price">₹7,999 <span>one-time</span></div></div>
-    <div class="b b3 rv"><span class="tag">Review Care</span><h3>Your Google profile, looked after</h3>
-      <p>Every review answered, hours, photos and posts kept fresh, so searches turn into visits.</p>
-      <div class="stars">★★★★★</div>
-      <div class="reply"><b>Owner reply</b><br>Thank you, Priya! So happy you loved the new look. See you next month 💛</div>
-      <div class="price">₹799 <span>/ month</span></div></div>
-    <div class="b b4 dark rv"><span class="tag">The Bundle · best value</span><h3>Everything, with the website free</h3>
-      <p>WhatsApp assistant and Review Care working together, and we build your premium website at no extra cost. The simplest way to never miss a customer.</p>
-      <div class="inc"><span>WhatsApp assistant</span><span>Review Care</span><span>Premium website, free</span></div>
-      <div class="price">₹4,999 setup <span>+ ₹1,499 / month</span></div></div>
+  <div class="rv"><div class="label">Four services</div><h2>Everything you need to become <em>the obvious choice.</em></h2></div>
+  <div class="stack">
+    <div class="sc"><div><div class="n">01</div><h3>WhatsApp AI assistant</h3><p>Answers enquiries in seconds, shares prices and availability, confirms bookings and passes complex conversations to you. No lead goes unanswered, day or night.</p><div class="pr"><b>₹2,999</b>setup · ₹999/month</div></div><div class="vis">24/7</div></div>
+    <div class="sc"><div><div class="n">02</div><h3>Premium website</h3><p>A fast, mobile-first website that presents you like an established brand: services or menu, gallery, location and one-tap WhatsApp booking.</p><div class="pr"><b>₹7,999</b>one-time</div></div><div class="vis">.in</div></div>
+    <div class="sc"><div><div class="n">03</div><h3>Review Care</h3><p>Every Google review answered professionally, and your profile kept current with hours, photos and offers, so more searches turn into visits.</p><div class="pr"><b>₹799</b>per month</div></div><div class="vis">★</div></div>
+    <div class="sc"><div><div class="n">04</div><h3>The Bundle</h3><p>The complete package. WhatsApp assistant and Review Care working together, with your premium website included at no extra cost.</p><div class="pr"><b>₹4,999</b>setup · ₹1,499/month</div></div><div class="vis">all</div></div>
   </div>
 </div></section>
 
-<section class="sec" id="how" style="padding-top:0"><div class="wrap">
-  <div class="rv"><div class="kick">How it works</div><h2>Live in days, not months.</h2></div>
-  <div class="steps">
-    <div class="step rv"><h3>Free demo</h3><p>Message us on WhatsApp. We show you exactly how it works for your business, with your own prices and timings.</p></div>
-    <div class="step rv"><h3>We build it</h3><p>We set everything up remotely and test it. You approve it before a single customer sees it.</p></div>
-    <div class="step rv"><h3>We keep it running</h3><p>Your monthly plan covers updates, changes to prices or offers, and support whenever you need us.</p></div>
+<section class="sec" id="pricing"><div class="wrap">
+  <div class="rv" style="text-align:center"><div class="label" style="justify-content:center">Pricing</div><h2>Transparent pricing. <em>No lock-in.</em></h2></div>
+  <div class="plans chosen" id="plans">
+    <div class="p rv" tabindex="0" role="button" aria-pressed="false"><span class="pick">✓ Selected</span><h3>WhatsApp assistant</h3><div class="amt">₹2,999<small>setup</small></div><div class="th">+ ₹999 / month</div><ul><li>24/7 instant replies</li><li>Bookings or orders</li><li>Hand-over to you</li></ul><a class="btn" data-wa="Hi Tidyridge! I'm interested in the WhatsApp assistant." target="_blank" rel="noopener">Get started</a></div>
+    <div class="p rv" tabindex="0" role="button" aria-pressed="false"><span class="pick">✓ Selected</span><h3>Premium website</h3><div class="amt">₹7,999<small>once</small></div><div class="th">Your own brand site</div><ul><li>Mobile-first design</li><li>Maps + WhatsApp</li><li>Menu, services, gallery</li></ul><a class="btn" data-wa="Hi Tidyridge! I'm interested in a premium website." target="_blank" rel="noopener">Get started</a></div>
+    <div class="p rv" tabindex="0" role="button" aria-pressed="false"><span class="pick">✓ Selected</span><h3>Review Care</h3><div class="amt">₹799<small>/ mo</small></div><div class="th">No setup fee</div><ul><li>Every review answered</li><li>Hours, photos, posts</li><li>Monthly check-in</li></ul><a class="btn" data-wa="Hi Tidyridge! I'm interested in Review Care." target="_blank" rel="noopener">Get started</a></div>
+    <div class="p best sel rv" tabindex="0" role="button" aria-pressed="true"><span class="pick">✓ Selected</span><span class="tagv">Best value</span><h3>The Bundle</h3><div class="amt">₹4,999<small>setup</small></div><div class="th">+ ₹1,499 / month · website free</div><ul><li>WhatsApp assistant</li><li>Review Care</li><li>Premium website included</li></ul><a class="btn wa" data-wa="Hi Tidyridge! I'm interested in the Bundle." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Get the Bundle</a></div>
+  </div>
+  <p class="pnote" id="pnote" aria-live="polite">Selected: <b>The Bundle</b> · ₹4,999 setup + ₹1,499 / month</p>
+  <p class="offer rv"><b>Launch pricing</b> is reserved for our first 5 clients · High-volume business? Ask about <b>Bundle Pro</b> · Secure payments via Razorpay</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="final">
+    <div class="panel rv" id="audit"><div class="label">Free · 24-hour turnaround</div><h3>Free Google profile audit.</h3><p>Discover what customers notice before they contact you. Share a few details and we'll send a short WhatsApp report with three improvements you can make today.</p>
+      <form id="auditForm"><input type="text" id="aName" required placeholder="Business name" aria-label="Business name"><input type="text" id="aCity" required placeholder="City / area" aria-label="City or area">
+        <select id="aType" aria-label="Type of business"><option>Salon / beauty parlour</option><option>Restaurant / café</option><option>Clinic</option><option>Gym / studio</option><option>Shop / other</option></select>
+        <button class="btn wa" type="submit"><svg><use href="#wa"/></svg>Request my free audit</button></form></div>
+    <div class="panel rv" style="display:flex;flex-direction:column;justify-content:center"><div class="label">From the founder</div>
+      <p class="quote">"Most local businesses don't lose customers because of poor service. They lose them because nobody replied in time. Tidyridge exists to close that gap."</p>
+      <div class="sig"><span>K</span>Kumar · Founder, Tidyridge · Bengaluru</div>
+      <p style="margin-top:22px;font-size:15px">Our commitment: if your setup doesn't match what we agreed, tell us within 7 days and we'll fix it or refund your setup fee in full. <a href="/refund.html">Details</a></p></div>
   </div>
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="sample rv">
-    <div><div class="kick">Our work</div><h2 style="font-size:clamp(32px,4.4vw,50px)">See the kind of website we build.</h2>
-      <p class="lede">One premium design, tailored for salons, gyms, clinics and restaurants. Open the live sample and switch between all four.</p>
-      <div class="hcta"><a class="btn btn-dark" href="https://claude.ai/artifact/JhmKTosjb5S29nw9FF4UXX" target="_blank" rel="noopener">Open the live sample →</a></div></div>
-    <div class="shots"><div class="shot s1"><small>Salon</small>Glow Studio</div><div class="shot s2"><small>Gym</small>Iron House</div><div class="shot s3"><small>Clinic</small>Smile Dental</div><div class="shot s4"><small>Restaurant</small>Spice Route</div></div>
-  </div>
-</div></section>
-
-<section class="sec" id="pricing" style="padding-top:0"><div class="wrap">
-  <div class="rv"><div class="kick">Pricing</div><h2>Simple, honest pricing.</h2>
-  <p class="lede">No long contracts. Pay by UPI, card or net banking through Razorpay.</p></div>
-  <div class="plans">
-    <div class="plan rv"><h3>WhatsApp assistant</h3><div class="amt">₹2,999<small>setup</small></div><div class="then">+ ₹999 / month</div>
-      <ul><li>24/7 instant replies</li><li>Bookings or orders</li><li>Hand-over to you</li></ul>
-      <a class="btn btn-ghost" data-wa="Hi Tidyridge! I'm interested in the WhatsApp assistant." target="_blank" rel="noopener">Get started</a></div>
-    <div class="plan rv"><h3>Premium website</h3><div class="amt">₹7,999<small>one-time</small></div><div class="then">Your own brand site</div>
-      <ul><li>Mobile-first design</li><li>Maps + WhatsApp button</li><li>Menu, services, gallery</li></ul>
-      <a class="btn btn-ghost" data-wa="Hi Tidyridge! I'm interested in a premium website." target="_blank" rel="noopener">Get started</a></div>
-    <div class="plan rv"><h3>Review Care</h3><div class="amt">₹799<small>/ month</small></div><div class="then">No setup fee</div>
-      <ul><li>Every review answered</li><li>Hours, photos, posts</li><li>Monthly check-in</li></ul>
-      <a class="btn btn-ghost" data-wa="Hi Tidyridge! I'm interested in Review Care." target="_blank" rel="noopener">Get started</a></div>
-    <div class="plan best rv"><span class="ribbon">Best value</span><h3>The Bundle</h3><div class="amt">₹4,999<small>setup</small></div><div class="then">+ ₹1,499 / month · website free</div>
-      <ul><li>WhatsApp assistant</li><li>Review Care</li><li>Premium website included</li></ul>
-      <a class="btn btn-wa" data-wa="Hi Tidyridge! I'm interested in the Bundle." target="_blank" rel="noopener"><svg class="wa-ic"><use href="#wa"/></svg>Get the Bundle</a></div>
-  </div>
-  <div class="offer rv"><span><b>Launch offer:</b> special pricing for our first 5 clients. Busier business? Ask about <b>Bundle Pro</b>.</span>
-    <a class="btn btn-dark" data-wa="Hi Tidyridge! I'd like to claim a launch offer spot." target="_blank" rel="noopener" style="min-height:44px">Claim a spot</a></div>
-</div></section>
-
-<section class="sec" id="audit" style="padding-top:0"><div class="wrap">
-  <div class="audit rv">
-    <div><div class="kick">Free · no obligation</div>
-      <h2>Get a free audit of your Google profile.</h2>
-      <p class="lede" style="color:rgba(255,255,255,.75)">We check how your business looks to customers searching on Google and send you a short WhatsApp note with fixes you can make today.</p>
-      <ul><li>Your rating, reviews and reply rate</li><li>Missing hours, photos and details</li><li>How you compare with businesses nearby</li></ul></div>
-    <form id="auditForm">
-      <label for="aName">Business name</label><input type="text" id="aName" required placeholder="e.g. Glow Studio">
-      <label for="aCity">City / area</label><input type="text" id="aCity" required placeholder="e.g. Indiranagar, Bengaluru">
-      <label for="aType">Type of business</label>
-      <select id="aType"><option>Salon / beauty parlour</option><option>Restaurant / café</option><option>Clinic</option><option>Gym / studio</option><option>Shop / other</option></select>
-      <button class="btn btn-wa" type="submit" style="margin-top:6px"><svg class="wa-ic"><use href="#wa"/></svg>Send my free audit request</button>
-      <small>Opens WhatsApp with your details filled in. We reply within a day.</small>
-    </form>
-  </div>
-</div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="kick">Questions</div><h2>Good to know.</h2>
+  <div class="label">Questions</div><h2 style="font-size:clamp(40px,5vw,64px)">Good to know.</h2>
   <div class="faq">
-    <details><summary>Do you need to visit my business?</summary><p>No. Everything is set up remotely over WhatsApp, phone and email, so we work with businesses anywhere in India.</p></details>
-    <details><summary>Do I need any technical knowledge?</summary><p>None. We do the setup and walk you through everything in a short call.</p></details>
-    <details><summary>What does the monthly fee cover?</summary><p>Keeping your service running, updating replies, prices, timings or offers, and support whenever you need it.</p></details>
-    <details><summary>Can I stop the monthly plan?</summary><p>Yes. Tell us before your next billing date and the plan stops at the end of that month. See our <a href="/refund.html">refund &amp; cancellation policy</a>.</p></details>
-    <details><summary>How do I pay?</summary><p>By UPI, card or net banking through Razorpay. You get a secure payment link once you approve your plan.</p></details>
+    <details><summary>Do you need to visit my premises?</summary><p>No. Everything is set up remotely over WhatsApp, phone and email, so we work with businesses anywhere in India.</p></details>
+    <details><summary>Will my customers know it's automated?</summary><p>Replies are written in your tone, using your own prices and timings, so conversations feel natural. Anything unusual is passed straight to you.</p></details>
+    <details><summary>What does the monthly fee cover?</summary><p>Running costs, maintenance, updates to your prices, offers or timings, and support whenever you need it.</p></details>
+    <details><summary>Am I locked into a contract?</summary><p>No. Cancel before your next billing date and the plan ends at the close of the month you have paid for.</p></details>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <div class="fgrid">
-    <div><h3>Ready to never miss a customer?</h3>
-      <a class="btn btn-wa" data-wa="Hi Tidyridge! I'd like a free demo for my business." target="_blank" rel="noopener"><svg class="wa-ic"><use href="#wa"/></svg>+91 90356 99022</a></div>
-    <div class="col"><h4>Explore</h4><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#calculator">Calculator</a><a href="#audit">Free Google audit</a><a href="https://payhip.com/b/3MHiy" target="_blank" rel="noopener">2027 Student Planner</a></div>
-    <div class="col"><h4>Company</h4><a href="/contact.html">Contact</a><a href="mailto:tidyridge.briefs@tidyridge.in">tidyridge.briefs@tidyridge.in</a><a href="/refund.html">Refund &amp; cancellation</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
-  </div>
-  <div class="fine"><span>© 2026 Tidyridge · Bengaluru, India</span><span>AI assistants, websites and review care for local businesses</span></div>
+  <h2>Never miss<br><em>a customer again.</em></h2>
+  <a class="btn wa" data-wa="Hi Tidyridge! I'd like a free demo for my business." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>+91 90356 99022</a>
+  <div class="fl"><span>© 2026 Tidyridge · Bengaluru</span><a href="mailto:tidyridge.briefs@tidyridge.in">tidyridge.briefs@tidyridge.in</a><a href="/contact.html">Contact</a><a href="/refund.html">Refunds</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="https://payhip.com/b/3MHiy">Student Planner</a></div>
 </div></footer>
 
-<a class="fab" data-wa="Hi Tidyridge! I have a question." target="_blank" rel="noopener" aria-label="Chat with Tidyridge on WhatsApp"><svg><use href="#wa"/></svg></a>
-
-<div class="nudge" id="nudge" role="dialog" aria-label="Free Google audit">
-  <button class="x" id="nx" aria-label="Close">×</button>
-  <b>Free Google profile audit 🔍</b>
-  <p>See what customers notice before they call you. Takes 10 seconds to request.</p>
-  <a class="btn btn-dark" href="#audit" id="ngo">Get my free audit</a>
-</div>
+<a class="fab" data-wa="Hi Tidyridge! I have a question." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
-const WA = "919035699022";
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
-const $ = id => document.getElementById(id);
-const wait = ms => new Promise(r => setTimeout(r, ms));
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WA="919035699022", wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
+const $=id=>document.getElementById(id), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+addEventListener("scroll",()=>$("hdr").classList.toggle("s",scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
-// header
-const hdr = $("hdr");
-const onScroll = () => hdr.classList.toggle("solid", scrollY > 40);
-addEventListener("scroll", onScroll, {passive:true}); onScroll();
+/* rotating word */
+const words=["salon","restaurant","clinic","gym","café","boutique"];let wi=0;const rot=$("rot");
+if(!reduce)setInterval(()=>{rot.classList.add("out");setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove("out")},400)},2200);
 
-// reveal
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
-
-// marquee
-const items = ["Salons","Restaurants","Clinics","Gyms","Cafés","Beauty parlours","Dental care","Boutiques","Bakeries","Studios"];
-$("strip").innerHTML = [...items, ...items].map(t => `<span>${t}</span>`).join("");
-
-// live chat demo
-const script = [
-  ["in","Hi! Do you have a slot for hair spa this Saturday?"],
-  ["typing"],
-  ["out","Hi! 😊 Yes, Saturday is open. Hair spa is ₹1,200 (60 min). Which time works for you?",["11:30 am","2:00 pm","5:30 pm"]],
-  ["in","11:30 please"],
-  ["typing"],
-  ["out","Done! ✅ You're booked for Hair Spa, Sat 11:30 am. We'll send a reminder the evening before. See you!"],
-  ["in","Thank you!! 🙏"]
+/* sticky story: phone content per step */
+const scenes=[
+  [["c","Hi, do you have a slot this Saturday? 🙏","10:47 pm"]],
+  [["c","Hi, do you have a slot this Saturday? 🙏","10:47 pm"],["t","Hi! 😊 Yes! Saturday has 11:30 am, 2:00 pm and 5:30 pm free. Hair spa is ₹1,200. Which time suits you?","10:47 pm"]],
+  [["c","Hi, do you have a slot this Saturday? 🙏","10:47 pm"],["t","Hi! 😊 Yes! Saturday has 11:30 am, 2:00 pm and 5:30 pm free. Hair spa is ₹1,200. Which time suits you?","10:47 pm"],["c","11:30 please!","10:48 pm"],["t","Booked ✅ Hair spa, Sat 11:30 am. We'll remind you Friday evening. See you!","10:48 pm"]],
+  [["t","Thank you for visiting today! 💛 If you enjoyed it, a Google review would mean a lot.","Sat 1:05 pm"],["c","Loved it!! Just left 5 stars ⭐","Sat 1:20 pm"],["t","You're the best! See you next month 🙏","Sat 1:20 pm"]]
 ];
-const chat = $("chat"), status = $("status");
-const time = () => new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
-async function play(){
-  while (true){
-    chat.innerHTML = "";
-    for (const [kind, text, opts] of script){
-      if (kind === "typing"){
-        if (reduce) continue;
-        status.textContent = "typing…";
-        const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
-        chat.appendChild(t); await wait(1300); t.remove(); status.textContent = "online"; continue;
-      }
-      const m = document.createElement("div"); m.className = "msg " + (kind === "in" ? "mi" : "mo");
-      m.textContent = text;
-      if (opts){ const o = document.createElement("div"); o.className = "opts"; o.innerHTML = opts.map(x => `<span>${x}</span>`).join(""); m.appendChild(o); }
-      const s = document.createElement("small"); s.textContent = time() + (kind === "out" ? " ✓✓" : ""); m.appendChild(s);
-      chat.appendChild(m);
-      while (chat.children.length > 7) chat.firstChild.remove();
-      if (!reduce) await wait(kind === "in" ? 1400 : 2200);
-    }
-    if (reduce) return;
-    await wait(3500);
-  }
-}
-play();
+let cur=-1;
+function show(i){if(i===cur)return;cur=i;$("feed").innerHTML=scenes[i].map(([k,t,s])=>`<div class="bub ${k}">${t}<small>${s}${k==="t"?" ✓✓":""}</small></div>`).join("")}
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".st").forEach(s=>s.classList.toggle("act",s===e.target));show(+e.target.dataset.s)}}),{rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll(".st").forEach(s=>sio.observe(s));show(0);
 
-// calculator
-const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
-let shown = 0;
-function calc(){
-  const enq = +$("enq").value, miss = +$("miss").value, val = +$("val").value;
-  $("enqO").textContent = enq; $("missO").textContent = miss + "%"; $("valO").textContent = inr(val);
-  const lost = enq * 30 * (miss / 100) * val * 0.5;
-  animate(lost); $("gain").textContent = inr(lost / 2);
-  const biz = $("biz").selectedOptions[0].text;
-  $("calcBtn").href = wa(`Hi Tidyridge! I used your calculator. I run a ${biz}, get about ${enq} enquiries a day and miss around ${miss}%. It says I may be losing ${inr(lost)} a month. Can I get a free demo?`);
-}
-function animate(target){
-  if (reduce){ shown = target; $("lost").textContent = inr(target); return; }
-  const start = shown, t0 = performance.now();
-  const step = now => { const p = Math.min(1, (now - t0) / 500); shown = start + (target - start) * (1 - Math.pow(1 - p, 3)); $("lost").textContent = inr(shown); if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-$("biz").addEventListener("change", () => { $("val").value = $("biz").value; calc(); });
-["enq","miss","val"].forEach(id => $(id).addEventListener("input", calc));
-calc();
+/* before/after */
+const r=$("baR");const set=v=>{$("after").style.clipPath=`inset(0 0 0 ${v}%)`;$("handle").style.left=v+"%"};
+r.addEventListener("input",()=>set(r.value));set(50);
+if(!reduce){const nudge=new IntersectionObserver(es=>{if(es[0].isIntersecting){nudge.disconnect();let v=50,d=-1,n=0;const t=setInterval(()=>{v+=d*2;if(v<=25||v>=75)d*=-1;if(++n>50){clearInterval(t);v=50}set(v);r.value=v},20)}},{threshold:.6});nudge.observe($("ba"))}
 
-// free audit
-$("auditForm").addEventListener("submit", e => {
-  e.preventDefault();
-  open(wa(`Hi Tidyridge! I'd like a free Google profile audit.\nBusiness: ${$("aName").value}\nArea: ${$("aCity").value}\nType: ${$("aType").value}`), "_blank", "noopener");
-});
+/* audit */
+$("auditForm").addEventListener("submit",e=>{e.preventDefault();open(wa(`Hi Tidyridge! I'd like a free Google profile audit.\nBusiness: ${$("aName").value}\nArea: ${$("aCity").value}\nType: ${$("aType").value}`),"_blank","noopener")});
 
-// slide-in nudge: once per visit, after 25s or 55% scroll, not while the audit section is on screen
-const nudge = $("nudge"); let seen = false;
-try { seen = sessionStorage.getItem("tr_nudge") === "1"; } catch (e) {}
-function showNudge(){
-  if (seen) return;
-  const a = $("audit").getBoundingClientRect(); if (a.top < innerHeight && a.bottom > 0) return;
-  seen = true; nudge.classList.add("show"); try { sessionStorage.setItem("tr_nudge","1"); } catch (e) {}
-}
-setTimeout(showNudge, 25000);
-addEventListener("scroll", () => { if (scrollY / (document.body.scrollHeight - innerHeight) > .55) showNudge(); }, {passive:true});
-$("nx").onclick = () => nudge.classList.remove("show");
-$("ngo").onclick = () => nudge.classList.remove("show");
+/* sparkles */
+{const sp=$("sparks");if(!reduce)for(let i=0;i<26;i++){const d=document.createElement("span");d.className="spark";d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.animationDelay=(-Math.random()*4)+"s";d.style.animationDuration=(3+Math.random()*4)+"s";sp.appendChild(d)}}
+/* pricing select */
+{const cards=[...document.querySelectorAll("#plans .p")];
+ const pick=c=>{cards.forEach(x=>{x.classList.toggle("sel",x===c);x.setAttribute("aria-pressed",x===c)});
+   const name=c.querySelector("h3").textContent, amt=c.querySelector(".amt").firstChild.textContent.trim(), sm=c.querySelector(".amt small").textContent, th=c.querySelector(".th").textContent;
+   $("pnote").innerHTML=`Selected: <b>${name}</b> · ${amt} ${sm}${th.startsWith("+")?" "+th:""}`};
+ cards.forEach(c=>{c.addEventListener("click",e=>{if(!e.target.closest("a"))pick(c)});c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(c)}});c.querySelector("a").addEventListener("click",()=>pick(c))});}
 </script>
 </body>
 </html>
