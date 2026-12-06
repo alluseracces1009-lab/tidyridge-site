@@ -1,4 +1,3 @@
-# Tidyridge — order page
+# Tidyridge website
 
-Public order page for the Tidyridge competitor pricing brief, served by GitHub Pages.
-Source of truth is `site/index.html` in the Tidyridge repository; copy it here when it changes.
+The tidyridge.in site (services for local businesses), served by GitHub Pages from `main`.
