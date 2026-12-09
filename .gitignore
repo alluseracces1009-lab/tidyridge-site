@@ -1,2 +1,5 @@
 node_modules/
 qa-reports/
+assets/img/intake/*
+!assets/img/intake/MANIFEST.md
+_site/

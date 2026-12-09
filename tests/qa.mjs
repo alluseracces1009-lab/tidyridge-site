@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'qa-reports');
 fs.mkdirSync(OUT, { recursive: true });
 const WIDTHS = [360, 390, 768, 1024, 1366, 1440];
-const PAGES = ['/', '/services/websites/', '/services/whatsapp-assistant/', '/services/review-care/', '/services/bundle/', '/about/', '/contact.html', '/refund.html', '/terms.html', '/privacy.html'];
+const PAGES = ['/', '/websites/', '/whatsapp-assistant/', '/review-care/', '/bundle/', '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
 const WA_NUMBER = '919035699022';
 const results = [];
 const rec = (area, name, ok, detail = '') => { results.push({ area, name, ok, detail }); if (!ok) console.log('FAIL', area, name, detail); };
@@ -117,11 +117,11 @@ for (const p of PAGES) {
   await page.keyboard.press('Escape');
   rec('menu', 'Esc closes and returns focus', (await t.getAttribute('aria-expanded')) === 'false' && await page.evaluate(() => document.activeElement.classList.contains('menu-toggle')));
   await t.click(); await page.locator('#primary-nav a', { hasText: 'Review Care' }).click();
-  await page.waitForURL('**/services/review-care/');
-  rec('menu', 'menu link navigates', page.url().endsWith('/services/review-care/'));
+  await page.waitForURL('**/review-care/');
+  rec('menu', 'menu link navigates', page.url().endsWith('/review-care/'));
   await page.goBack(); rec('history', 'back returns to home', new URL(page.url()).pathname === '/');
-  await page.goForward(); rec('history', 'forward returns to Review Care', page.url().endsWith('/services/review-care/'));
-  await page.reload(); rec('history', 'refresh keeps page', page.url().endsWith('/services/review-care/') && await page.locator('h1').count() === 1);
+  await page.goForward(); rec('history', 'forward returns to Review Care', page.url().endsWith('/review-care/'));
+  await page.reload(); rec('history', 'refresh keeps page', page.url().endsWith('/review-care/') && await page.locator('h1').count() === 1);
   await ctx.close();
   const d = await newPage(1366); await d.page.goto(BASE + '/');
   rec('menu', 'desktop nav visible, toggle hidden', await d.page.locator('#primary-nav').isVisible() && !(await d.page.locator('.menu-toggle').isVisible()));
@@ -142,50 +142,52 @@ async function withConfig(mutator, url, fn, extraRoutes) {
 }
 {
   const { ctx, page } = await newPage(1366);
-  for (const p of ['/services/whatsapp-assistant/', '/services/review-care/', '/services/bundle/']) {
+  for (const p of ['/whatsapp-assistant/', '/review-care/', '/bundle/']) {
     await page.goto(BASE + p);
     rec('payments', `${p} no payment button by default`, await page.locator('[data-pay]:visible').count() === 0);
     rec('payments', `${p} no pay box by default`, await page.locator('[data-pay-box]:visible').count() === 0);
   }
-  await page.goto(BASE + '/services/websites/');
+  await page.goto(BASE + '/websites/');
   rec('forms', 'website form button hidden by default', await page.locator('[data-form]:visible').count() === 0);
   rec('catalogue', 'catalogue hidden by default', !(await page.locator('[data-catalogue]').isVisible()));
   await page.goto(BASE + '/');
   const html = await page.content();
-  rec('readiness', 'interest services show "Register interest"', (html.match(/Register interest/g) || []).length >= 4);
-  rec('readiness', 'Review Care (available) shows Get started', /Review Care[\s\S]{0,600}Get started/.test(html));
+  rec('readiness', 'no purchase CTAs for services in development', !/Choose Starter|Choose Premium|Get the Bundle/.test(html) && /Enquire about Starter/.test(html) && /Register interest/.test(html));
+  rec('readiness', 'status labels shown for services in development', (html.match(/status soon/g) || []).length >= 4);
+  await page.goto(BASE + '/contact.html');
+  rec('redirect', '/contact.html forwards to /contact/', (await page.waitForURL('**/contact/', { timeout: 5000 }).then(() => true).catch(() => false)));
   await ctx.close();
 }
-await withConfig(c => { c.payments.enabled = true; c.payments.links['review-care-month'] = 'https://rzp.io/rzp/TESTONLY'; }, '/services/review-care/', async page => {
+await withConfig(c => { c.payments.enabled = true; c.payments.links['review-care-month'] = 'https://rzp.io/rzp/TESTONLY'; }, '/review-care/', async page => {
   rec('payments', 'valid link + available + enabled → button shown', await page.locator('[data-pay="review-care-month"]').isVisible());
   rec('payments', 'button points to the configured link', (await page.locator('[data-pay="review-care-month"]').getAttribute('href')) === 'https://rzp.io/rzp/TESTONLY');
 });
-await withConfig(c => { c.payments.enabled = true; c.payments.links['review-care-month'] = 'https://evil.example/pay'; }, '/services/review-care/', async page => {
+await withConfig(c => { c.payments.enabled = true; c.payments.links['review-care-month'] = 'https://evil.example/pay'; }, '/review-care/', async page => {
   rec('payments', 'non-Razorpay link rejected', !(await page.locator('[data-pay="review-care-month"]').isVisible()));
 });
-await withConfig(c => { c.payments.enabled = true; c.payments.links['bundle-setup'] = 'https://rzp.io/rzp/TESTONLY'; }, '/services/bundle/', async page => {
+await withConfig(c => { c.payments.enabled = true; c.payments.links['bundle-setup'] = 'https://rzp.io/rzp/TESTONLY'; }, '/bundle/', async page => {
   rec('payments', 'service not ready → button stays hidden', !(await page.locator('[data-pay="bundle-setup"]').isVisible()));
 });
-await withConfig(c => { c.payments.enabled = false; c.payments.links['review-care-month'] = 'https://rzp.io/rzp/TESTONLY'; }, '/services/review-care/', async page => {
+await withConfig(c => { c.payments.enabled = false; c.payments.links['review-care-month'] = 'https://rzp.io/rzp/TESTONLY'; }, '/review-care/', async page => {
   rec('payments', 'payments.enabled=false → hidden', !(await page.locator('[data-pay="review-care-month"]').isVisible()));
 });
-await withConfig(c => { c.forms['website-enquiry'] = { enabled: true, url: 'https://docs.google.com/forms/d/e/TESTFORM/viewform', prefill: { template: 'entry.222', package: 'entry.111' } }; }, '/services/websites/?template=tr-sal-01-luxe-salon&package=starter', async page => {
+await withConfig(c => { c.forms['website-enquiry'] = { enabled: true, url: 'https://docs.google.com/forms/d/e/TESTFORM/viewform', prefill: { template: 'entry.222', package: 'entry.111' } }; }, '/websites/?template=tr-sal-01-luxe-salon&package=starter', async page => {
   const href = await page.locator('[data-form="website-enquiry"]').getAttribute('href');
   rec('forms', 'enabled form shown with verified prefill', await page.locator('[data-form="website-enquiry"]').isVisible() && href.includes('entry.222=tr-sal-01-luxe-salon') && href.includes('entry.111=Starter+website'), href);
 });
-await withConfig(c => { c.forms['website-enquiry'] = { enabled: true, url: 'https://evil.example/form', prefill: {} }; }, '/services/websites/', async page => {
+await withConfig(c => { c.forms['website-enquiry'] = { enabled: true, url: 'https://evil.example/form', prefill: {} }; }, '/websites/', async page => {
   rec('forms', 'non-Google form URL rejected', !(await page.locator('[data-form="website-enquiry"]').isVisible()));
 });
 
 // ---------- 5. Enquiry parameters ----------
 {
   const { ctx, page } = await newPage(1366);
-  await page.goto(BASE + '/services/websites/?template=tr-sal-01-luxe-salon&package=premium');
+  await page.goto(BASE + '/websites/?template=tr-sal-01-luxe-salon&package=premium');
   const href = await page.locator('.page-hero a[data-wa-context]').first().getAttribute('href');
   const text = new URL(href).searchParams.get('text');
   rec('enquiry', 'template + package added to WhatsApp message', text.includes('Template ID: tr-sal-01-luxe-salon') && text.includes('Package: Premium website'), text);
   rec('enquiry', 'selection summary shown', await page.locator('[data-selection]').isVisible());
-  await page.goto(BASE + '/services/websites/?template=%3Cscript%3E&package=gold');
+  await page.goto(BASE + '/websites/?template=%3Cscript%3E&package=gold');
   const t2 = new URL(await page.locator('.page-hero a[data-wa-context]').first().getAttribute('href')).searchParams.get('text');
   rec('enquiry', 'invalid template/package ignored', !t2.includes('Template') && !t2.includes('Package'), t2);
   rec('enquiry', 'selection hidden for invalid params', !(await page.locator('[data-selection]').isVisible()));
@@ -194,24 +196,24 @@ await withConfig(c => { c.forms['website-enquiry'] = { enabled: true, url: 'http
 
 // ---------- 6. Catalogue rendering with fixture ----------
 const fixture = fs.readFileSync(path.join(ROOT, 'tests/fixtures/catalogue.sample.json'), 'utf8');
-await withConfig(c => { c.catalogue.enabled = true; }, '/services/websites/', async (page, errors) => {
+await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async (page, errors) => {
   rec('catalogue', 'renders only approved, safe entries (2 of 4)', await page.locator('.tpl').count() === 2);
   rec('catalogue', 'no script injection', await page.evaluate(() => !document.querySelector('.tpl img[onerror]') && !window.__xss));
-  rec('catalogue', 'industry filter present', await page.locator('[aria-label="Filter by industry"] button').count() === 3);
-  await page.locator('[aria-label="Filter by industry"] button', { hasText: 'Gyms and fitness' }).click();
+  rec('catalogue', 'industry filter present', await page.locator('[aria-label="industry"] button').count() === 3);
+  await page.locator('[aria-label="industry"] button', { hasText: 'Gyms and fitness' }).click();
   rec('catalogue', 'filter hides other industries', await page.locator('.tpl:visible').count() === 1);
   rec('catalogue', 'filter state announced', /1 design shown/.test(await page.locator('[data-cat-count]').textContent()));
-  const enquire = await page.locator('.tpl:visible a', { hasText: 'Enquire' }).getAttribute('href');
+  const enquire = await page.locator('.tpl:visible a', { hasText: 'Select this template' }).getAttribute('href');
   rec('catalogue', 'template enquiry carries template ID', decodeURIComponent(enquire).includes('Template ID: tr-fit-01-test'));
   rec('catalogue', 'PDF link hidden when PDF not configured', !(await page.locator('[data-lookbook-pdf]').isVisible()));
 }, ctx => ctx.route('**/catalogue/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
-await withConfig(c => { c.catalogue.enabled = true; }, '/services/websites/', async page => {
+await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async page => {
   rec('catalogue', 'missing catalogue file → stays hidden', !(await page.locator('[data-catalogue]').isVisible()));
 });
-await withConfig(c => { c.catalogue.enabled = true; }, '/services/websites/', async page => {
+await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async page => {
   rec('catalogue', 'empty catalogue → stays hidden', !(await page.locator('[data-catalogue]').isVisible()));
 }, ctx => ctx.route('**/catalogue/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: '{"schemaVersion":1,"releaseVersion":"2026.12.0","templates":[]}' })));
-await withConfig(c => { c.catalogue.enabled = true; c.catalogue.lookbookPdf = '/lookbook/tidyridge-lookbook.pdf'; }, '/services/websites/', async page => {
+await withConfig(c => { c.catalogue.enabled = true; c.catalogue.lookbookPdf = '/lookbook/tidyridge-lookbook.pdf'; }, '/websites/', async page => {
   rec('catalogue', 'PDF link hidden when PDF returns 404', !(await page.locator('[data-lookbook-pdf]').isVisible()));
 }, ctx => ctx.route('**/catalogue/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
 
@@ -273,7 +275,7 @@ await withConfig(c => { c.catalogue.enabled = true; c.catalogue.lookbookPdf = '/
   walk(ROOT);
   const banned = [[/Bundle Pro/i, 'Bundle Pro'], [/\b100%\b|\b0%\b/, '0%/100% statistic'], [/>\s*(3\.8|4\.7)\s*</, 'fictional rating jump'],
     [/appointment (is )?confirmed|confirms? (your|the) appointment automatically|instantly booked/i, 'automatic confirmation'],
-    [/we guarantee|guaranteed (higher|more|better|top)/i, 'guarantee'], [/first 5 clients/i, 'unverified scarcity'], [/premium website included/i, 'old bundle tier'],
+    [/we guarantee|guaranteed (higher|more|better|top)/i, 'guarantee'], [/first 5 clients/i, 'unverified scarcity'], [/premium website included|free premium/i, 'old bundle tier'], [/not yet located|blocker/i, 'internal notes'],
     [/rzp_(live|test)_[A-Za-z0-9]+|key_secret|BEGIN [A-Z ]*PRIVATE KEY/, 'secret']];
   for (const [re, label] of banned) {
     const hits = files.filter(f => re.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(ROOT, f));

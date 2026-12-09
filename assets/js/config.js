@@ -16,12 +16,31 @@ window.TIDYRIDGE_CONFIG = {
     email: "tidyridge.briefs@tidyridge.in"
   },
 
+  /* Approved prices (INR). The ONLY place prices live: pages use {{price:key}}
+     at build time, so every page, CTA and the catalogue stay consistent.
+     Founder-approved 10 Dec 2026. */
+  pricing: {
+    "website-starter": 3999,
+    "website-premium": 7999,
+    "whatsapp-assistant-setup": 2999,
+    "whatsapp-assistant-month": 999,
+    "review-care-month": 799,
+    "bundle-setup": 4999,
+    "bundle-month": 1499,
+    "bundle-premium-upgrade": 4000,
+    /* proposed ~50/50 website split: NOT shown publicly until policy approval */
+    "website-starter-advance": 2000,
+    "website-starter-balance": 1999,
+    "website-premium-advance": 4000,
+    "website-premium-balance": 3999
+  },
+
   readiness: {
-    "website-starter": "interest",     // Starter production delivery under development
-    "website-premium": "interest",     // Premium production delivery under development
-    "whatsapp-assistant": "interest",  // existing assistant not yet located / verified
-    "review-care": "available",        // manual service, no build dependency
-    "bundle": "interest"               // bundle functionality not verified
+    "website-starter": "interest",     // delivery process being finalised
+    "website-premium": "interest",     // delivery process being finalised
+    "whatsapp-assistant": "interest",  // verification in progress
+    "review-care": "available",        // enquiries open; paid activation stays off until readiness is verified
+    "bundle": "interest"               // depends on the services above
   },
 
   /* Razorpay Payment Links. Leave null until the founder has created the link in
@@ -48,11 +67,9 @@ window.TIDYRIDGE_CONFIG = {
     }
   },
 
-  /* Google Forms. Off until the corrected wording (docs/GOOGLE-FORM-CORRECTIONS.md)
-     is applied: today the forms require a partner code and ask for a payment
-     screenshot before scope is confirmed, so they are not suitable for direct
-     website visitors. prefill maps our parameter -> the form's entry.NNNN id;
-     copy ids from the form's "Get pre-filled link" output, never guess them. */
+  /* Google Forms. Stay off until each form's wording and pre-filled field IDs
+     are verified. prefill maps our parameter -> the form's entry.NNNN id; copy
+     ids from the form's "Get pre-filled link" output, never guess them. */
   forms: {
     "website-enquiry": { enabled: false, url: null, prefill: { template: null, package: null } },
     "assistant-bundle-enquiry": { enabled: false, url: null, prefill: {} },
@@ -60,7 +77,7 @@ window.TIDYRIDGE_CONFIG = {
   },
 
   /* Template catalogue published by the website factory (see
-     docs/INTEGRATION-CONTRACT.md). Stays hidden until enabled AND the file
+     the integration contract with the website factory). Stays hidden until enabled AND the file
      loads AND it contains at least one entry with status "approved". */
   catalogue: {
     enabled: false,

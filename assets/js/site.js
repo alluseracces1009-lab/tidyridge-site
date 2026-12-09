@@ -124,24 +124,28 @@
       var li = el("li", "tpl");
       li.dataset.industry = x.industry; li.dataset.packages = (x.packages || []).join(" ");
       var shots = el("div", "shots");
+      var dw = el("div", "d"), mw = el("div", "m");
       var d = el("img"); d.src = x.screenshots.desktop; d.alt = (x.screenshots.alt || x.name) + " (desktop preview)"; d.loading = "lazy"; d.width = 1366; d.height = 854;
-      var m = el("img", "m"); m.src = x.screenshots.mobile; m.alt = (x.screenshots.alt || x.name) + " (mobile preview)"; m.loading = "lazy"; m.width = 390; m.height = 844;
-      shots.appendChild(d); shots.appendChild(m);
+      var m = el("img"); m.src = x.screenshots.mobile; m.alt = (x.screenshots.alt || x.name) + " (mobile preview)"; m.loading = "lazy"; m.width = 390; m.height = 844;
+      dw.appendChild(d); mw.appendChild(m); shots.appendChild(dw); shots.appendChild(mw);
       var body = el("div", "body");
-      body.appendChild(el("span", "id", "Template ID " + (x.code || x.id)));
+      body.appendChild(el("span", "id", "Template " + (x.code || x.id)));
       body.appendChild(el("h3", null, x.name));
       if (x.summary) body.appendChild(el("p", null, x.summary));
       var tags = el("ul", "tags");
       tags.appendChild(el("li", null, x.industryLabel || x.industry));
       (x.packages || []).forEach(function (k) { if (PACKAGES[k]) tags.appendChild(el("li", null, PACKAGES[k])); });
       body.appendChild(tags);
-      var acts = el("div", "acts");
-      var demo = el("a", "btn btn-secondary btn-sm", "View live demo"); demo.href = x.demoUrl; demo.target = "_blank"; demo.rel = "noopener";
-      var pick = el("a", "btn btn-primary btn-sm", "Enquire about this design");
       var pk = (x.packages || [])[0] || "starter";
-      pick.href = waUrl("Hi Tidyridge! I'm interested in a website.\nPackage: " + (PACKAGES[pk] || pk) + "\nTemplate ID: " + x.id);
+      var priceKey = pk === "premium" ? "website-premium" : "website-starter";
+      var pr = C.pricing && C.pricing[priceKey];
+      if (pr) body.appendChild(el("p", "pkg-price", (PACKAGES[pk] || pk) + " · \u20b9" + Number(pr).toLocaleString("en-IN") + " one-time"));
+      var acts = el("div", "acts");
+      var pick = el("a", "btn btn-primary btn-sm", "Select this template");
+      pick.href = waUrl("Hi Tidyridge! I'd like this website design.\nPackage: " + (PACKAGES[pk] || pk) + "\nTemplate ID: " + x.id);
       pick.target = "_blank"; pick.rel = "noopener";
-      acts.appendChild(demo); acts.appendChild(pick);
+      var demo = el("a", "btn btn-secondary btn-sm", "View live demo"); demo.href = x.demoUrl; demo.target = "_blank"; demo.rel = "noopener";
+      acts.appendChild(pick); acts.appendChild(demo);
       body.appendChild(acts);
       body.appendChild(el("p", "demo-note", "Demo uses a fictional business. Your site uses your own content."));
       li.appendChild(shots); li.appendChild(body);
@@ -158,7 +162,7 @@
       if (live) live.textContent = shown + (shown === 1 ? " design shown" : " designs shown");
     };
     var group = function (label, key, map) {
-      var g = el("div", "cat-filters"); g.setAttribute("role", "group"); g.setAttribute("aria-label", label);
+      var g = el("div", "cat-filters"); g.setAttribute("role", "group"); g.setAttribute("aria-label", label.replace("Filter by ", ""));
       var opts = [["all", "All"]].concat(Object.keys(map).map(function (k) { return [k, map[k]]; }));
       opts.forEach(function (o) {
         var b = el("button", "chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === "all"));
