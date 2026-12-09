@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /build/
+Disallow: /tests/
+Disallow: /docs/
+
+Sitemap: https://tidyridge.in/sitemap.xml

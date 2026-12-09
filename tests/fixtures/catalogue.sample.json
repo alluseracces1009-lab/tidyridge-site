@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "2026.12.0",
+  "generatedAt": "2026-12-10T01:30:00+05:30",
+  "pricingSource": "TEST FIXTURE ONLY - not published",
+  "templates": [
+    {
+      "id": "tr-sal-01-luxe-salon",
+      "code": "TR-SAL-01",
+      "name": "Luxe Salon",
+      "version": "0.1.0",
+      "status": "approved",
+      "industry": "salon",
+      "industryLabel": "Salons and beauty",
+      "summary": "Editorial single-page salon showcase with a printed-menu service list.",
+      "packages": ["starter"],
+      "demoUrl": "/demos/tr-sal-01-luxe-salon/",
+      "screenshots": { "desktop": "/lookbook/assets/tr-sal-01-desktop.png", "mobile": "/lookbook/assets/tr-sal-01-mobile.png", "alt": "Luxe Salon template" }
+    },
+    {
+      "id": "tr-fit-01-test",
+      "code": "TR-FIT-01",
+      "name": "Fixture Gym",
+      "status": "approved",
+      "industry": "fitness",
+      "industryLabel": "Gyms and fitness",
+      "packages": ["starter", "premium"],
+      "demoUrl": "/demos/tr-fit-01-test/",
+      "screenshots": { "desktop": "/lookbook/assets/x-desktop.png", "mobile": "/lookbook/assets/x-mobile.png" }
+    },
+    {
+      "id": "tr-draft-01",
+      "name": "Draft must not render",
+      "status": "draft",
+      "industry": "salon",
+      "packages": ["starter"],
+      "demoUrl": "/demos/tr-draft-01/",
+      "screenshots": { "desktop": "/lookbook/assets/d.png", "mobile": "/lookbook/assets/d.png" }
+    },
+    {
+      "id": "evil",
+      "name": "<img src=x onerror=alert(1)>",
+      "status": "approved",
+      "industry": "salon",
+      "packages": ["starter"],
+      "demoUrl": "https://evil.example/",
+      "screenshots": { "desktop": "/lookbook/assets/e.png", "mobile": "/lookbook/assets/e.png" }
+    }
+  ]
+}

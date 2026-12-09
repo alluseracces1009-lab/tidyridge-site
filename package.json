@@ -1,0 +1,16 @@
+{
+  "name": "tidyridge-site",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "tidyridge.in public website (static, GitHub Pages)",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/build.mjs --check",
+    "qa": "node build/build.mjs --check && node tests/qa.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}
