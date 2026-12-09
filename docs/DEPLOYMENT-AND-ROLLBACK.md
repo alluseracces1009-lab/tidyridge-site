@@ -2,7 +2,7 @@
 
 **How the site is served:** GitHub Pages from the `main` branch of `alluseracces1009-lab/tidyridge-site`, custom domain `tidyridge.in` (`CNAME`), no Jekyll (`.nojekyll`). There's no build step on GitHub: the generated HTML is committed.
 
-**Production before this work:** `main` @ `54d86cf` ("Merge Phase 2: accurate booking-request wording, hidden demo-form CTA"), tagged `prod-pre-v2-20261210`.
+**Production before this work:** `main` @ `54d86cf` ("Merge Phase 2: accurate booking-request wording, hidden demo-form CTA"), (full SHA `54d86cf0df2ec3da26a27b03d596112bf4d1a813`; I could not push a tag from this session, so create one with `git tag prod-pre-v2-20261210 54d86cf && git push origin prod-pre-v2-20261210` if you want it).
 
 ## Branches waiting for approval
 
@@ -34,7 +34,7 @@ git push origin main
 ```
 Emergency (restore the exact old production):
 ```bash
-git checkout main && git reset --hard prod-pre-v2-20261210
+git checkout main && git reset --hard 54d86cf0df2ec3da26a27b03d596112bf4d1a813
 git push --force-with-lease origin main
 ```
 URLs added in v2 (`/services/...`, `/about/`) will return 404 after a rollback. No DNS, domain or Pages settings change in either direction.

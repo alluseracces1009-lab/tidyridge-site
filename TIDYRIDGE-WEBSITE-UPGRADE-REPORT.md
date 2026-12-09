@@ -1,7 +1,7 @@
 # Tidyridge public website upgrade: report
 
 **Date:** 10 December 2026 (IST) · **Staging branch:** `upgrade/public-site-v2` · **Hotfix branch:** `hotfix/accuracy-corrections`
-**Production untouched:** `main` @ `54d86cf`, tagged `prod-pre-v2-20261210`. Nothing has been merged or deployed, and no DNS, domain, Pages or Razorpay settings were changed. The factory repo was read only.
+**Production untouched:** `main` @ `54d86cf` (rollback target). Nothing has been merged or deployed, and no DNS, domain, Pages or Razorpay settings were changed. The factory repo was read only.
 
 **Status: waiting at the deployment approval gate.**
 
