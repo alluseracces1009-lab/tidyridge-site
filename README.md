@@ -17,4 +17,4 @@ npm run qa        # build check + Playwright/axe client-side QA → qa-reports/
 
 Generated files (`index.html`, `services/**`, `about/`, the legal pages, `404.html`, `sitemap.xml`) are committed, because GitHub Pages serves them directly. Don't edit them by hand. `npm run check` fails if they are out of date.
 
-See `docs/` for the integration contract with the website factory, payment-link requirements, policy drafts, Google Form corrections, and the deployment and rollback steps.
+Internal planning documents are kept privately, outside this public repository.
