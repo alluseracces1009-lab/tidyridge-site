@@ -162,6 +162,7 @@ ${body.trim()}
       <a class="brand" href="/">${mark}<span translate="no">Tidyridge</span></a>
       <p>Professional websites, WhatsApp enquiry assistants and Google Review Care for local businesses. Set up remotely, anywhere in India.</p>
       <p class="small">Tidyridge is operated by an individual seller based in Bengaluru, Karnataka.</p>
+      <p class="small">Photographs are AI-generated illustrations (OpenAI). Website previews show real Tidyridge templates with fictional demo businesses.</p>
     </div>
     <nav aria-label="Services"><h2 class="foot-h">Services</h2><ul>
       <li><a href="/websites/">Business websites</a></li>

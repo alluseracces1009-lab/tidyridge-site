@@ -9,6 +9,7 @@
 }
 -->
 <section class="hero" aria-labelledby="hero-h">
+  <!--if:img:generated/tidyridge-hero--><div class="hero-photo" aria-hidden="true">{{img:generated/tidyridge-hero||(min-width: 980px) 64vw, 100vw||eager}}</div><!--/if-->
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Digital solutions for local businesses</p>
@@ -26,7 +27,6 @@
       </ul>
     </div>
     <div class="hero-art<!--if:img:generated/tidyridge-hero--> has-photo<!--/if-->">
-      <!--if:img:generated/tidyridge-hero--><div class="hero-photo" aria-hidden="true">{{img:generated/tidyridge-hero||(min-width: 980px) 60vw, 100vw||eager}}</div><!--/if-->
       <div class="desk" aria-hidden="true"></div>
       <div class="laptop" role="img" aria-label="Laptop showing the Luxe Salon website template with a fictional demo salon">
         <div class="lid"><div class="screen">{{img:templates/tr-sal-01-desktop||(min-width: 980px) 46vw, 90vw||eager}}</div></div>
@@ -225,7 +225,7 @@
       <li class="ind reveal">{{img:generated/industry-cafe||(min-width: 980px) 24vw, (min-width: 480px) 48vw, 100vw}}<div class="in">{{icon:cup}}<h3>Cafés and restaurants</h3><p>Menus, opening hours, table and order requests.</p></div></li>
       <li class="ind reveal">{{img:generated/industry-gym||(min-width: 980px) 24vw, (min-width: 480px) 48vw, 100vw}}<div class="in">{{icon:dumbbell}}<h3>Gyms and fitness</h3><p>Plans, trial-class requests and class timings.</p></div></li>
     </ul>
-    <!--if:img:generated/industry-salon--><p class="note">Photos are illustrative, not Tidyridge clients.</p><!--/if-->
+    <!--if:img:generated/industry-salon--><p class="note">Photos are illustrative and AI-generated (OpenAI). They are not Tidyridge clients.</p><!--/if-->
   </div>
 </section>
 
@@ -303,8 +303,8 @@
       <p class="small" style="margin-top:var(--s5)">Our commitment: if your setup doesn't match what we agreed, tell us within 7 days and we'll fix it or refund your setup fee in full. <a href="/refund.html">Refund policy</a></p>
     </div>
     <div class="audit-card">
-      <h2 id="audit-h" style="font-size:clamp(1.8rem,1.4rem + 1.4vw,2.5rem)">Free Google profile audit, <em>within 1 working day.</em></h2>
-      <p style="margin-top:8px;color:var(--ink-2)">Share a few details and we'll send a short WhatsApp report with three improvements you can make today.</p>
+      <h2 id="audit-h" style="font-size:clamp(1.8rem,1.4rem + 1.4vw,2.5rem)">Free Google profile <em>audit.</em></h2>
+      <p style="margin-top:8px;color:var(--ink-2)">Share a few details and we'll send a short WhatsApp report with three improvements you can make today. We aim to deliver it within 1 working day.</p>
       <form class="form" id="audit-form" action="https://wa.me/919035699022" method="get" target="_blank">
         <div class="field"><label for="a-name">Business name</label><input id="a-name" name="business" type="text" required maxlength="120" autocomplete="organization"></div>
         <div class="field"><label for="a-city">City or area</label><input id="a-city" name="area" type="text" required maxlength="120" autocomplete="address-level2"></div>

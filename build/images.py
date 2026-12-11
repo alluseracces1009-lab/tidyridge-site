@@ -17,7 +17,7 @@ for p in files:
     im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
     name = p.stem.lower().replace(" ", "-").replace("_", "-")
     for old in OUT.glob(f"{name}-*.webp"): old.unlink()
-    widths = [w for w in WIDTHS if w <= im.width] or [im.width]
+    widths = sorted({w for w in WIDTHS if w < im.width} | {im.width})  # native size kept, never upscaled
     for w in widths:
         h = round(im.height * w / im.width)
         dest = OUT / f"{name}-{w}.webp"
