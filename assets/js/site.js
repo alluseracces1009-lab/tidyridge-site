@@ -119,7 +119,14 @@
     var filters = root.querySelector("[data-cat-filters]");
     var industries = {}, pkgs = {};
     items.forEach(function (x) { industries[x.industry] = x.industryLabel || x.industry; (x.packages || []).forEach(function (k) { if (PACKAGES[k]) pkgs[k] = PACKAGES[k]; }); });
-    var state = { industry: "all", pkg: "all" };
+    var qs = new URLSearchParams(location.search);
+    var state = { industry: industries[qs.get("industry")] ? qs.get("industry") : "all", pkg: pkgs[qs.get("tier")] ? qs.get("tier") : "all" };
+    var syncUrl = function () {
+      var u = new URL(location.href);
+      state.industry === "all" ? u.searchParams.delete("industry") : u.searchParams.set("industry", state.industry);
+      state.pkg === "all" ? u.searchParams.delete("tier") : u.searchParams.set("tier", state.pkg);
+      history.replaceState(null, "", u);
+    };
     var cards = items.map(function (x) {
       var li = el("li", "tpl");
       li.dataset.industry = x.industry; li.dataset.packages = (x.packages || []).join(" ");
@@ -141,10 +148,10 @@
       var pr = C.pricing && C.pricing[priceKey];
       if (pr) body.appendChild(el("p", "pkg-price", (PACKAGES[pk] || pk) + " · \u20b9" + Number(pr).toLocaleString("en-IN") + " one-time"));
       var acts = el("div", "acts");
-      var pick = el("a", "btn btn-primary btn-sm", "Select this template");
+      var pick = el("a", "btn btn-primary btn-sm", "Select This Template");
       pick.href = waUrl("Hi Tidyridge! I'd like this website design.\nPackage: " + (PACKAGES[pk] || pk) + "\nTemplate ID: " + x.id);
       pick.target = "_blank"; pick.rel = "noopener";
-      var demo = el("a", "btn btn-secondary btn-sm", "View live demo"); demo.href = x.demoUrl; demo.target = "_blank"; demo.rel = "noopener";
+      var demo = el("a", "btn btn-secondary btn-sm", "View Live Demo"); demo.href = x.demoUrl; demo.target = "_blank"; demo.rel = "noopener";
       acts.appendChild(pick); acts.appendChild(demo);
       body.appendChild(acts);
       body.appendChild(el("p", "demo-note", "Demo uses a fictional business. Your site uses your own content."));
@@ -165,8 +172,8 @@
       var g = el("div", "cat-filters"); g.setAttribute("role", "group"); g.setAttribute("aria-label", label.replace("Filter by ", ""));
       var opts = [["all", "All"]].concat(Object.keys(map).map(function (k) { return [k, map[k]]; }));
       opts.forEach(function (o) {
-        var b = el("button", "chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === "all"));
-        b.addEventListener("click", function () { state[key] = o[0]; $$("button", g).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); apply(); });
+        var b = el("button", "chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === state[key]));
+        b.addEventListener("click", function () { state[key] = o[0]; $$("button", g).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); apply(); syncUrl(); });
         g.appendChild(b);
       });
       filters.appendChild(g);

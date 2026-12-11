@@ -4,7 +4,7 @@
   "path": "/websites/",
   "nav": "/websites/",
   "title": "Business websites · Starter ₹3,999 · Premium ₹7,999 · Tidyridge",
-  "description": "Mobile-first websites for local businesses. Starter: one page, up to six sections, ₹3,999. Premium: up to five pages, ₹7,999. Written scope before payment.",
+  "description": "Mobile-first websites for local businesses. Starter: 1 page, up to 6 sections, ₹3,999. Premium: up to five pages, ₹7,999. Written scope before payment.",
   "jsonld": [{"@context":"https://schema.org","@type":"Service","name":"Business website design","provider":{"@type":"ProfessionalService","name":"Tidyridge","url":"https://tidyridge.in/"},"areaServed":{"@type":"Country","name":"India"},"offers":[{"@type":"Offer","name":"Starter website","price":"3999","priceCurrency":"INR"},{"@type":"Offer","name":"Premium website","price":"7999","priceCurrency":"INR"}]}]
 }
 -->
@@ -12,17 +12,16 @@
   <div class="wrap page-hero-grid">
     <div>
       <p class="crumbs"><a href="/">Home</a> / Websites</p>
-      <p class="eyebrow">Business websites</p>
-      <h1 id="ph">A website that makes you look <em>established.</em></h1>
+            <h1 id="ph">A website that makes you look <em>established.</em></h1>
       <p class="lede">Fast, mobile-first websites that show your services, prices and location clearly, with WhatsApp, call and map buttons we test before launch.</p>
-      <div class="price-line"><span><b>{{price:website-starter}}</b>Starter · one page</span><span><b>{{price:website-premium}}</b>Premium · up to five pages</span></div>
+      <div class="price-line"><span><b>{{price:website-starter}}</b>Starter · 1 page</span><span><b>{{price:website-premium}}</b>Premium · up to 5 pages</span></div>
       <!--if:interest:website-starter--><div class="callout"><strong>Taking enquiries now.</strong> Our delivery process is being finalised. We'll confirm timing in your written quote before you pay anything.</div><!--/if-->
       <div class="callout info" data-selection hidden><strong>Your selection:</strong> <span data-selection-text></span>. We'll include it in your message.</div>
       <div class="btn-row">
-        <!--if:catalogue--><a class="btn btn-gold" href="/lookbook/">Browse designs <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a><!--/if-->
-        <a class="btn <!--if:nocatalogue-->btn-gold<!--/if--><!--if:catalogue-->btn-outline<!--/if-->" data-wa-context {{wa:Hi Tidyridge! I'd like a quote for a website.}}>{{icon:wa}}<span>Get a website quote</span></a>
-        <a class="btn btn-outline" data-form="website-enquiry" hidden>Send your requirements</a>
-        <a class="btn btn-outline" href="#compare">Compare packages</a>
+        <!--if:catalogue--><a class="btn btn-gold" href="/lookbook/">Browse Designs <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a><!--/if-->
+        <a class="btn <!--if:nocatalogue-->btn-gold<!--/if--><!--if:catalogue-->btn-outline<!--/if-->" data-wa-context {{wa:Hi Tidyridge! I'd like a quote for a website.}}>{{icon:wa}}<span>Get a Website Quote</span></a>
+        <a class="btn btn-outline" data-form="website-enquiry" hidden>Send Your Requirements</a>
+        <a class="btn btn-outline" href="#compare">Compare Packages</a>
       </div>
     </div>
     <div class="show-visual">
@@ -44,15 +43,15 @@
         <caption class="sr">Starter and Premium website packages compared</caption>
         <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Starter<small>{{price:website-starter}} one-time</small></th><th scope="col" class="prem">Premium<small>{{price:website-premium}} one-time</small></th></tr></thead>
         <tbody>
-          <tr><th scope="row">Pages</th><td>One page</td><td class="prem">Up to five pages</td></tr>
-          <tr><th scope="row">Sections</th><td>Up to six</td><td class="prem">Across up to five pages</td></tr>
+          <tr><th scope="row">Pages</th><td>1 page</td><td class="prem">Up to 5 pages</td></tr>
+          <tr><th scope="row">Sections</th><td>Up to 6</td><td class="prem">Across up to 5 pages</td></tr>
           <tr><th scope="row">Branding and layouts</th><td>Template styling with your content</td><td class="prem">Enhanced branding and layouts</td></tr>
-          <tr><th scope="row">Catalogue and images</th><td>Within the six sections</td><td class="prem">Up to 20 catalogue items, up to 24 images</td></tr>
+          <tr><th scope="row">Catalogue and images</th><td>Within the 6 sections</td><td class="prem">Up to 20 catalogue items, up to 24 images</td></tr>
           <tr><th scope="row">SEO</th><td>Basic SEO</td><td class="prem">SEO for every page</td></tr>
           <tr><th scope="row">WhatsApp, call and Maps</th><td>Verified buttons</td><td class="prem">Verified buttons</td></tr>
           <tr><th scope="row">Google Form</th><td>—</td><td class="prem">Optional, verified</td></tr>
-          <tr><th scope="row">Revisions</th><td>One consolidated round</td><td class="prem">Two consolidated rounds</td></tr>
-          <tr><th scope="row">Bug-fix support</th><td>Seven days</td><td class="prem">Fifteen days</td></tr>
+          <tr><th scope="row">Revisions</th><td>1 consolidated round</td><td class="prem">2 consolidated rounds</td></tr>
+          <tr><th scope="row">Bug-fix support</th><td>7 days</td><td class="prem">15 days</td></tr>
           <tr><th scope="row">In the Business Bundle</th><td>Included</td><td class="prem">+{{price:bundle-premium-upgrade}} upgrade</td></tr>
         </tbody>
       </table>
@@ -75,7 +74,7 @@
     <!--if:nocatalogue-->
     <div class="design-preview-cta">
       <div><h3 style="color:#fff">Our first design, Luxe Salon, is above. More industry designs are being prepared.</h3><p style="margin-top:8px">Ask us for the designs that suit your business and we'll share what's ready.</p></div>
-      <a class="btn btn-gold" data-wa-context {{wa:Hi Tidyridge! Can I see website designs for my type of business?}}>{{icon:wa}}<span>Ask for designs</span></a>
+      <a class="btn btn-gold" data-wa-context {{wa:Hi Tidyridge! Can I see website designs for my type of business?}}>{{icon:wa}}<span>Ask for Designs</span></a>
     </div>
     <!--/if-->
   </div>
@@ -102,8 +101,8 @@
     <h2 id="terms-h">What's confirmed in <em>your scope.</em></h2>
     <dl class="terms">
       <dt>Content</dt><dd>You supply your business details, prices and photos, and approve them before launch.</dd>
-      <dt>Revisions</dt><dd>One consolidated round (Starter) or two (Premium).</dd>
-      <dt>Support</dt><dd>Bug fixes for seven days (Starter) or fifteen days (Premium) after delivery.</dd>
+      <dt>Revisions</dt><dd>1 consolidated round (Starter) or 2 (Premium).</dd>
+      <dt>Support</dt><dd>Bug fixes for 7 days (Starter) or 15 days (Premium) after delivery.</dd>
       <dt>Delivery time</dt><dd>Agreed in your written scope. Our <a href="/refund.html">refund policy</a> explains what happens if we miss it.</dd>
       <dt>Domain and hosting</dt><dd>Domain ownership and any hosting charges are confirmed in your written scope.</dd>
       <dt>Payment</dt><dd>Through a Razorpay link after the scope is agreed. The payment schedule is stated in your quote.</dd>
@@ -115,8 +114,8 @@
 <section class="section light" style="padding-top:0">
   <div class="wrap">
     <div class="final-cta">
-      <div><p class="eyebrow">Get started</p><h2>Tell us about <em>your business.</em></h2><p class="lede">We'll recommend Starter or Premium and send a written quote.</p></div>
-      <div class="btn-row"><a class="btn btn-gold" data-wa-context {{wa:Hi Tidyridge! I'd like a quote for a website.}}>{{icon:wa}}<span>Get a website quote</span></a><a class="btn btn-outline" href="/bundle/">See the Bundle</a></div>
+      <div><h2>Tell us about <em>your business.</em></h2><p class="lede">We'll recommend Starter or Premium and send a written quote.</p></div>
+      <div class="btn-row"><a class="btn btn-gold" data-wa-context {{wa:Hi Tidyridge! I'd like a quote for a website.}}>{{icon:wa}}<span>Get a Website Quote</span></a><a class="btn btn-outline" href="/bundle/">See the Bundle</a></div>
     </div>
   </div>
 </section>

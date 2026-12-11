@@ -152,7 +152,7 @@ async function withConfig(mutator, url, fn, extraRoutes) {
   rec('catalogue', 'catalogue hidden by default', !(await page.locator('[data-catalogue]').isVisible()));
   await page.goto(BASE + '/');
   const html = await page.content();
-  rec('readiness', 'no purchase CTAs for services in development', !/Choose Starter|Choose Premium|Get the Bundle/.test(html) && /Enquire about Starter/.test(html) && /Register interest/.test(html));
+  rec('readiness', 'no purchase CTAs for services in development', !/Choose Starter|Choose Premium|Get the Bundle/.test(html) && /Enquire About Starter/i.test(html) && /Register Interest/i.test(html));
   rec('readiness', 'status labels shown for services in development', (html.match(/status soon/g) || []).length >= 4);
   await page.goto(BASE + '/contact.html');
   rec('redirect', '/contact.html forwards to /contact/', (await page.waitForURL('**/contact/', { timeout: 5000 }).then(() => true).catch(() => false)));
@@ -202,8 +202,11 @@ await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async (page
   rec('catalogue', 'industry filter present', await page.locator('[aria-label="industry"] button').count() === 3);
   await page.locator('[aria-label="industry"] button', { hasText: 'Gyms and fitness' }).click();
   rec('catalogue', 'filter hides other industries', await page.locator('.tpl:visible').count() === 1);
+  rec('catalogue', 'filter state in URL', new URL(page.url()).searchParams.get('industry') === 'fitness');
+  await page.reload({ waitUntil: 'networkidle' });
+  rec('catalogue', 'filter restored from URL after refresh', await page.locator('.tpl:visible').count() === 1);
   rec('catalogue', 'filter state announced', /1 design shown/.test(await page.locator('[data-cat-count]').textContent()));
-  const enquire = await page.locator('.tpl:visible a', { hasText: 'Select this template' }).getAttribute('href');
+  const enquire = await page.locator('.tpl:visible a', { hasText: 'Select This Template' }).getAttribute('href');
   rec('catalogue', 'template enquiry carries template ID', decodeURIComponent(enquire).includes('Template ID: tr-fit-01-test'));
   rec('catalogue', 'PDF link hidden when PDF not configured', !(await page.locator('[data-lookbook-pdf]').isVisible()));
 }, ctx => ctx.route('**/catalogue/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));

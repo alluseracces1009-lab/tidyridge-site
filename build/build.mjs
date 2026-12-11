@@ -147,7 +147,7 @@ ${ld}
 ${sprite}
 <header class="site-header" id="top">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Tidyridge home">${mark}<span>Tidyridge</span></a>
+    <a class="brand" href="/" aria-label="Tidyridge home">${mark}<span translate="no">Tidyridge</span></a>
     <nav class="primary" id="primary-nav" aria-label="Main"><ul>${navLinks}</ul></nav>
     <a class="btn btn-gold btn-sm head-cta" aria-label="Request a demo on WhatsApp" href="${waLink(demoMsg)}" data-wa="${esc(demoMsg)}" target="_blank" rel="noopener">${icon('wa')}<span>Request a Demo</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
@@ -159,7 +159,7 @@ ${body.trim()}
 <footer class="site-footer">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="brand" href="/">${mark}<span>Tidyridge</span></a>
+      <a class="brand" href="/">${mark}<span translate="no">Tidyridge</span></a>
       <p>Professional websites, WhatsApp enquiry assistants and Google Review Care for local businesses. Set up remotely, anywhere in India.</p>
       <p class="small">Tidyridge is operated by an individual seller based in Bengaluru, Karnataka.</p>
     </div>
