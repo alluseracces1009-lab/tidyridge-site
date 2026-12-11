@@ -53,10 +53,12 @@ window.TIDYRIDGE_CONFIG = {
      confirm every payment in the Razorpay dashboard. */
   payments: {
     enabled: false,
-    /* Each payment button needs ALL of: payments.enabled, a verified link
-       below, the service's readiness = "available", an accepted quotation and
-       approved policies. amountKey points at the price above, so a link can be
-       checked against the approved amount before it is pasted in. */
+    /* Razorpay Payment Links are one customer, one payment: they are created
+       privately per accepted quotation and sent on WhatsApp/email, NOT placed
+       on this public site. Public buttons would need a Razorpay Payment Page
+       (one page, many customers) and stay off unless the founder creates and
+       verifies one. plan[] documents the approved amount for each kind of link;
+       payments.enabled stays false. */
     plan: {
       "website-starter-advance":        { service: "website-starter",    amountKey: "website-starter-advance" },
       "website-starter-balance":        { service: "website-starter",    amountKey: "website-starter-balance" },
