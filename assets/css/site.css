@@ -605,3 +605,4 @@ html{-webkit-tap-highlight-color:rgba(23,125,112,.18)}
 .fab.away{opacity:0;transform:translateY(12px);pointer-events:none}
 @media (max-width:640px){.fab{width:52px;height:52px;right:14px;bottom:14px}.site-footer{padding-bottom:88px}}
 .bundle-diagram .bd-h{font-size:1.5rem;color:#fff;line-height:1.12}
+.contact-cards .v.mail{font:600 .98rem/1.35 var(--body);word-break:break-all}
