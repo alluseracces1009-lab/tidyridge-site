@@ -101,14 +101,15 @@
       if (!data || data.schemaVersion !== 1 || !Array.isArray(data.templates)) throw new Error("schema");
       var items = data.templates.filter(function (x) {
         return x && x.status === "approved" && SLUG.test(x.id || "") && typeof x.name === "string" &&
-          safePath(x.demoUrl, "/demos/") && x.screenshots && safePath(x.screenshots.desktop, "/lookbook/") && safePath(x.screenshots.mobile, "/lookbook/");
+          safePath(x.demoUrl, "/templates/demos/") && x.screenshots && safePath(x.screenshots.desktop, "/templates/previews/") && safePath(x.screenshots.mobile, "/templates/previews/");
       });
       if (!items.length) return;
       renderCatalogue(cat, items);
       cat.hidden = false;
+      $$("[data-cat-fallback]").forEach(function (n) { n.hidden = true; });
       var pdf = C.catalogue.lookbookPdf;
       var pdfLink = doc.querySelector("[data-lookbook-pdf]");
-      if (pdfLink && safePath(pdf, "/lookbook/") && /\.pdf$/.test(pdf)) {
+      if (pdfLink && C.catalogue.pdfApproved === true && safePath(pdf, "/templates/") && /\.pdf$/.test(pdf)) {
         fetch(pdf, { method: "HEAD" }).then(function (r) { if (r.ok) { pdfLink.href = pdf; pdfLink.hidden = false; } }).catch(function () {});
       }
     }).catch(function () { /* stay hidden: never show an empty or broken catalogue */ });
@@ -148,8 +149,9 @@
       var pr = C.pricing && C.pricing[priceKey];
       if (pr) body.appendChild(el("p", "pkg-price", (PACKAGES[pk] || pk) + " · \u20b9" + Number(pr).toLocaleString("en-IN") + " one-time"));
       var acts = el("div", "acts");
-      var pick = el("a", "btn btn-primary btn-sm", "Select This Template");
-      pick.href = waUrl("Hi Tidyridge! I'd like this website design.\nPackage: " + (PACKAGES[pk] || pk) + "\nTemplate ID: " + x.id);
+      var selling = (C.readiness || {})["website-" + pk] === "available";
+      var pick = el("a", "btn btn-primary btn-sm", selling ? "Select This Template" : "Ask About This Design");
+      pick.href = waUrl("Hi Tidyridge! I'm interested in the " + (PACKAGES[pk] || pk) + " with the " + x.name + " design (" + (x.code || x.id) + "). My business: ");
       pick.target = "_blank"; pick.rel = "noopener";
       var demo = el("a", "btn btn-secondary btn-sm", "View Live Demo"); demo.href = x.demoUrl; demo.target = "_blank"; demo.rel = "noopener";
       acts.appendChild(pick); acts.appendChild(demo);

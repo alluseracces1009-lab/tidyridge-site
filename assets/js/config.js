@@ -39,9 +39,9 @@ window.TIDYRIDGE_CONFIG = {
   readiness: {
     "website-starter": "interest",     // delivery process being finalised
     "website-premium": "interest",     // delivery process being finalised
-    "whatsapp-assistant": "interest",  // verification in progress
+    "whatsapp-assistant": "interest",  // not built or located yet: enquiry-only, never paid
     "review-care": "available",        // enquiries open; paid activation stays off until readiness is verified
-    "bundle": "interest"               // depends on the services above
+    "bundle": "interest"               // blocked until the assistant exists: enquiry-only, never paid
   },
 
   /* Razorpay Payment Links. Leave null until the founder has created the link in
@@ -98,8 +98,14 @@ window.TIDYRIDGE_CONFIG = {
      the integration contract with the website factory). Stays hidden until enabled AND the file
      loads AND it contains at least one entry with status "approved". */
   catalogue: {
-    enabled: false,
-    url: "/catalogue/catalogue.json",
-    lookbookPdf: null   // e.g. "/lookbook/tidyridge-lookbook.pdf" once it passes QA
+    enabled: true,
+    url: "/templates/catalogue.json",
+    /* Founder-approved templates for the public site. build/import_factory.py
+       publishes only ids listed here whose factory status is "demo-ready". */
+    approved: ["tr-sal-01-luxe-salon"],
+    /* The PDF lookbook is published only after the founder approves it
+       (all pages must show real demo photos, not placeholders). */
+    pdfApproved: false,
+    lookbookPdf: null
   }
 };

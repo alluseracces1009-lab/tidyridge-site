@@ -616,3 +616,8 @@ html{-webkit-tap-highlight-color:rgba(23,125,112,.18)}
 .hero:has(>.hero-photo) .hero-art .desk{display:none}
 .hero:has(>.hero-photo) .hero-art::before{display:none}
 @media (max-width:980px){.hero>.hero-photo{width:100%;top:auto;height:48%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}.hero>.hero-photo img{object-position:70% 60%}}
+.sim-label{margin-top:8px;color:var(--on-dark-3)!important;font-size:.82rem}
+
+/* templates page: reserve room for the catalogue so later content doesn't jump when it loads */
+.cat-slot{min-height:min(88vh,820px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

@@ -1,8 +1,8 @@
 <!--
 {
-  "out": "lookbook/index.html",
-  "path": "/lookbook/",
-  "nav": "/lookbook/",
+  "out": "templates/index.html",
+  "path": "/templates/",
+  "nav": "/templates/",
   "requires": "catalogue",
   "title": "Website design lookbook · Tidyridge",
   "description": "Browse Tidyridge website designs for salons, clinics, cafés and gyms. Filter by industry and package, preview on desktop and mobile, and open live demos."
@@ -20,12 +20,13 @@
     </div>
   </div>
 </section>
-<section class="section night" style="padding-top:var(--s5)" aria-label="Designs">
-  <div class="wrap">
+<section class="section night" style="padding-top:var(--s5)" aria-labelledby="designs-h">
+  <div class="wrap cat-slot">
+    <h2 id="designs-h" class="sr-only">Website designs</h2>
+    <p class="lede" data-cat-fallback>Loading designs… If nothing appears, <a class="textlink" href="/websites/">see our website packages</a> or <a class="textlink" {{wa:Hi Tidyridge! I'd like to see your website designs.}}>ask us on WhatsApp</a>.</p>
     <div data-catalogue hidden>
-      <div class="lb-toolbar"><div class="cat-filters-wrap" data-cat-filters></div><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><p class="small" data-cat-count aria-live="polite"></p><a class="btn btn-outline btn-sm" href="/lookbook/" data-lookbook-pdf hidden download>Download PDF lookbook</a></div></div>
+      <div class="lb-toolbar"><div class="cat-filters-wrap" data-cat-filters></div><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><p class="small" data-cat-count aria-live="polite"></p><a class="btn btn-outline btn-sm" href="/templates/" data-lookbook-pdf hidden download>Download PDF lookbook</a></div></div>
       <ul class="cat-grid" data-cat-grid></ul>
     </div>
-    <noscript><p>Turn on JavaScript to browse designs, or <a href="/websites/">see our website packages</a>.</p></noscript>
   </div>
 </section>

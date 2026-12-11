@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "releaseVersion": "2026.12.1",
+ "source": "tidyridge-website-factory@10cf7d9 catalogue contract 1.0",
+ "templates": [
+  {
+   "id": "tr-sal-01-luxe-salon",
+   "code": "TR-SAL-01",
+   "name": "Luxe Salon",
+   "status": "approved",
+   "industry": "beauty",
+   "industryLabel": "Salons and beauty",
+   "tier": "starter",
+   "summary": "Editorial single-page salon showcase with printed-menu service list, portrait gallery mosaic, and illustrative appointment request flow.",
+   "bestFor": [
+    "Unisex & women's salons",
+    "Bridal makeup studios",
+    "Boutique skin & hair studios"
+   ],
+   "packages": [
+    "starter"
+   ],
+   "demoUrl": "/templates/demos/tr-sal-01-luxe-salon/",
+   "screenshots": {
+    "desktop": "/templates/previews/tr-sal-01-luxe-salon-desktop.webp",
+    "mobile": "/templates/previews/tr-sal-01-luxe-salon-mobile.webp",
+    "alt": "Luxe Salon template with a fictional demo business"
+   },
+   "factoryStatus": "demo-ready"
+  }
+ ]
+}

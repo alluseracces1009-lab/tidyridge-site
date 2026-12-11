@@ -14,8 +14,8 @@
       "industryLabel": "Salons and beauty",
       "summary": "Editorial single-page salon showcase with a printed-menu service list.",
       "packages": ["starter"],
-      "demoUrl": "/demos/tr-sal-01-luxe-salon/",
-      "screenshots": { "desktop": "/lookbook/assets/tr-sal-01-desktop.png", "mobile": "/lookbook/assets/tr-sal-01-mobile.png", "alt": "Luxe Salon template" }
+      "demoUrl": "/templates/demos/tr-sal-01-luxe-salon/",
+      "screenshots": { "desktop": "/templates/previews/tr-sal-01-desktop.png", "mobile": "/templates/previews/tr-sal-01-mobile.png", "alt": "Luxe Salon template" }
     },
     {
       "id": "tr-fit-01-test",
@@ -25,8 +25,8 @@
       "industry": "fitness",
       "industryLabel": "Gyms and fitness",
       "packages": ["starter", "premium"],
-      "demoUrl": "/demos/tr-fit-01-test/",
-      "screenshots": { "desktop": "/lookbook/assets/x-desktop.png", "mobile": "/lookbook/assets/x-mobile.png" }
+      "demoUrl": "/templates/demos/tr-fit-01-test/",
+      "screenshots": { "desktop": "/templates/previews/x-desktop.png", "mobile": "/templates/previews/x-mobile.png" }
     },
     {
       "id": "tr-draft-01",
@@ -34,8 +34,8 @@
       "status": "draft",
       "industry": "salon",
       "packages": ["starter"],
-      "demoUrl": "/demos/tr-draft-01/",
-      "screenshots": { "desktop": "/lookbook/assets/d.png", "mobile": "/lookbook/assets/d.png" }
+      "demoUrl": "/templates/demos/tr-draft-01/",
+      "screenshots": { "desktop": "/templates/previews/d.png", "mobile": "/templates/previews/d.png" }
     },
     {
       "id": "evil",
@@ -44,7 +44,7 @@
       "industry": "salon",
       "packages": ["starter"],
       "demoUrl": "https://evil.example/",
-      "screenshots": { "desktop": "/lookbook/assets/e.png", "mobile": "/lookbook/assets/e.png" }
+      "screenshots": { "desktop": "/templates/previews/e.png", "mobile": "/templates/previews/e.png" }
     }
   ]
 }

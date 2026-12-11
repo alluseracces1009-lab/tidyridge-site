@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'qa-reports');
 fs.mkdirSync(OUT, { recursive: true });
 const WIDTHS = [360, 390, 768, 1024, 1366, 1440];
-const PAGES = ['/', '/websites/', '/whatsapp-assistant/', '/review-care/', '/bundle/', '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
+const PAGES = ['/', '/websites/', '/whatsapp-assistant/', '/review-care/', '/bundle/', '/templates/', '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
 const WA_NUMBER = '919035699022';
 const results = [];
 const rec = (area, name, ok, detail = '') => { results.push({ area, name, ok, detail }); if (!ok) console.log('FAIL', area, name, detail); };
@@ -162,7 +162,8 @@ async function withConfig(mutator, url, fn, extraRoutes) {
   }
   await page.goto(BASE + '/websites/');
   rec('forms', 'website form button hidden by default', await page.locator('[data-form]:visible').count() === 0);
-  rec('catalogue', 'catalogue hidden by default', !(await page.locator('[data-catalogue]').isVisible()));
+  await page.waitForSelector('[data-catalogue]:not([hidden])', { timeout: 5000 }).catch(() => {});
+  rec('catalogue', 'approved template shown on /websites/ (Luxe Salon only)', await page.locator('.tpl').count() === 1 && /Luxe Salon/.test(await page.locator('.tpl h3').textContent()));
   await page.goto(BASE + '/');
   const html = await page.content();
   rec('readiness', 'no purchase CTAs for services in development', !/Choose Starter|Choose Premium|Get the Bundle/.test(html) && /Enquire About Starter/i.test(html) && /Register Interest/i.test(html));
@@ -219,19 +220,78 @@ await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async (page
   await page.reload({ waitUntil: 'networkidle' });
   rec('catalogue', 'filter restored from URL after refresh', await page.locator('.tpl:visible').count() === 1);
   rec('catalogue', 'filter state announced', /1 design shown/.test(await page.locator('[data-cat-count]').textContent()));
-  const enquire = await page.locator('.tpl:visible a', { hasText: 'Select This Template' }).getAttribute('href');
-  rec('catalogue', 'template enquiry carries template ID', decodeURIComponent(enquire).includes('Template ID: tr-fit-01-test'));
+  const enquire = await page.locator('.tpl:visible a', { hasText: 'Ask About This Design' }).getAttribute('href');
+  rec('catalogue', 'enquiry-only CTA while the website package is not on sale', !!enquire && await page.locator('.tpl a', { hasText: 'Select This Template' }).count() === 0);
+  rec('catalogue', 'template enquiry follows the contract message', new URL(enquire).searchParams.get('text') === "Hi Tidyridge! I'm interested in the Starter website with the Fixture Gym design (TR-FIT-01). My business: ", enquire);
   rec('catalogue', 'PDF link hidden when PDF not configured', !(await page.locator('[data-lookbook-pdf]').isVisible()));
-}, ctx => ctx.route('**/catalogue/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
+}, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
+await withConfig(c => { c.readiness['website-starter'] = 'available'; }, '/websites/', async page => {
+  rec('catalogue', '"Select This Template" only once the package is available', await page.locator('.tpl a', { hasText: 'Select This Template' }).count() === 2);
+}, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
 await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async page => {
   rec('catalogue', 'missing catalogue file → stays hidden', !(await page.locator('[data-catalogue]').isVisible()));
-});
+}, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ status: 404, body: '' })));
 await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async page => {
   rec('catalogue', 'empty catalogue → stays hidden', !(await page.locator('[data-catalogue]').isVisible()));
-}, ctx => ctx.route('**/catalogue/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: '{"schemaVersion":1,"releaseVersion":"2026.12.0","templates":[]}' })));
-await withConfig(c => { c.catalogue.enabled = true; c.catalogue.lookbookPdf = '/lookbook/tidyridge-lookbook.pdf'; }, '/websites/', async page => {
+}, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: '{"schemaVersion":1,"releaseVersion":"2026.12.0","templates":[]}' })));
+await withConfig(c => { c.catalogue.enabled = true; c.catalogue.pdfApproved = true; c.catalogue.lookbookPdf = '/templates/tidyridge-template-lookbook.pdf'; }, '/websites/', async page => {
   rec('catalogue', 'PDF link hidden when PDF returns 404', !(await page.locator('[data-lookbook-pdf]').isVisible()));
-}, ctx => ctx.route('**/catalogue/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
+}, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
+
+await withConfig(c => { c.catalogue.enabled = true; }, '/templates/', async page => {
+  rec('catalogue', 'catalogue fails to load → /templates/ shows a fallback with working links', await page.locator('[data-cat-fallback]').isVisible() && await page.locator('[data-cat-fallback] a[href="/websites/"]').count() === 1 && !(await page.locator('[data-catalogue]').isVisible()));
+}, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ status: 500, body: '' })));
+await withConfig(c => { c.catalogue.pdfApproved = false; c.catalogue.lookbookPdf = '/templates/catalogue.json'; }, '/templates/', async page => {
+  rec('catalogue', 'PDF link hidden until pdfApproved', !(await page.locator('[data-lookbook-pdf]').isVisible()));
+});
+{
+  const vm = await import('node:vm'); const sb = { window: {} }; vm.runInNewContext(cfgSrc, sb); const C = sb.window.TIDYRIDGE_CONFIG;
+  const demos = fs.existsSync(path.join(ROOT, 'templates/demos')) ? fs.readdirSync(path.join(ROOT, 'templates/demos')).sort() : [];
+  rec('catalogue', 'only approved templates are published', JSON.stringify(demos) === JSON.stringify([...C.catalogue.approved].sort()), demos.join(', '));
+  const pub = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates/catalogue.json'), 'utf8'));
+  rec('catalogue', 'published catalogue lists only approved, demo-ready templates', pub.templates.every(t => C.catalogue.approved.includes(t.id) && t.factoryStatus === 'demo-ready'));
+  rec('catalogue', 'PDF not published before approval', C.catalogue.pdfApproved === true || !fs.existsSync(path.join(ROOT, 'templates/tidyridge-template-lookbook.pdf')));
+}
+
+// ---------- 6b. Client journey: discovery → template → demo → enquiry (mobile) ----------
+{
+  const { ctx, page, errors } = await newPage(390, { isMobile: true, hasTouch: true });
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  const browse = page.locator('main a[href="/templates/"]:visible').first();
+  rec('journey', 'home offers a visible way to browse designs', await browse.count() === 1);
+  await browse.click(); await page.waitForURL('**/templates/');
+  await page.waitForSelector('[data-catalogue]:not([hidden])', { timeout: 5000 }).catch(() => {});
+  rec('journey', '/templates/ shows the approved design', await page.locator('.tpl').count() === 1);
+  rec('journey', 'loading fallback hidden once designs render', !(await page.locator('[data-cat-fallback]').isVisible()));
+  await page.locator('.tpl').first().scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+  rec('journey', 'preview images load', await page.locator('.tpl img').evaluateAll(is => is.length === 2 && is.every(i => i.complete && i.naturalWidth > 0)));
+  const demoHref = await page.locator('.tpl a', { hasText: 'View Live Demo' }).getAttribute('href');
+  rec('journey', 'demo link points to the published demo', demoHref === '/templates/demos/tr-sal-01-luxe-salon/', demoHref);
+  const demo = await ctx.newPage(); const dr = await demo.goto(BASE + demoHref, { waitUntil: 'networkidle' });
+  rec('journey', 'demo opens (200)', dr.status() === 200);
+  rec('journey', 'demo is noindex', /noindex/.test(await demo.getAttribute('meta[name=robots]', 'content') || ''));
+  rec('journey', 'demo discloses the fictional business', /fictional|demo/i.test(await demo.locator('body').innerText()));
+  rec('journey', 'demo has no live WhatsApp/phone links', await demo.locator('a[href^="https://wa.me"], a[href^="tel:"]').count() === 0);
+  rec('journey', 'demo has no horizontal overflow on mobile', await demo.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+  await demo.close();
+  const cta = page.locator('.tpl a', { hasText: 'Ask About This Design' });
+  const msg = new URL(await cta.getAttribute('href'));
+  rec('journey', 'enquiry goes to Tidyridge WhatsApp with the contract message', msg.hostname === 'wa.me' && msg.pathname === '/' + WA_NUMBER && msg.searchParams.get('text') === "Hi Tidyridge! I'm interested in the Starter website with the Luxe Salon design (TR-SAL-01). My business: ");
+  rec('journey', 'CTA is a large enough touch target', await cta.evaluate(e => { const r = e.getBoundingClientRect(); return r.height >= 44 || r.height >= 24 && r.width >= 120; }));
+  rec('journey', 'price shown matches the package', /Starter website · ₹3,999 one-time/.test(await page.locator('.tpl .pkg-price').textContent()));
+  rec('journey', 'no payment buttons or forms on /templates/', await page.locator('[data-pay]:visible, [data-pay-box]:visible, [data-form]:visible, form:visible').count() === 0);
+  rec('journey', 'no "Select This Template" while packages are enquiry-only', await page.locator('text=Select This Template').count() === 0);
+  await page.goBack(); rec('journey', 'back returns home', new URL(page.url()).pathname === '/');
+  await page.goForward(); rec('journey', 'forward returns to /templates/', new URL(page.url()).pathname === '/templates/');
+  await page.goto(BASE + '/templates/?industry=%3Cx%3E&tier=gold', { waitUntil: 'networkidle' });
+  rec('journey', 'invalid filter parameters are ignored', await page.locator('.tpl:visible').count() === 1);
+  rec('journey', 'unknown demo returns 404', (await page.request.get(BASE + '/templates/demos/tr-cln-01-family-clinic/')).status() === 404);
+  await page.goto(BASE + '/websites/?template=tr-sal-01-luxe-salon&package=starter');
+  const t = new URL(await page.locator('.page-hero a[data-wa-context]').first().getAttribute('href')).searchParams.get('text');
+  rec('journey', 'template selection carries into the websites enquiry', t.includes('Template ID: tr-sal-01-luxe-salon') && t.includes('Package: Starter website'), t);
+  rec('journey', 'no JS errors along the journey', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
 
 // ---------- 7. Audit form (no submission to WhatsApp) ----------
 {

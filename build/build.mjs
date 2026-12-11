@@ -45,7 +45,7 @@ const NAV = [
   ['/bundle/', 'Bundle'],
   ['/#pricing', 'Pricing'],
   ['/about/', 'About'],
-  ...(CATALOGUE_ON ? [['/lookbook/', 'Browse Designs']] : []),
+  ...(CATALOGUE_ON ? [['/templates/', 'Browse Designs']] : []),
 ];
 
 const ICONS = {
@@ -168,7 +168,7 @@ ${body.trim()}
       <li><a href="/websites/">Business websites</a></li>
       <li><a href="/whatsapp-assistant/">WhatsApp AI assistant</a></li>
       <li><a href="/review-care/">Google Review Care</a></li>
-      <li><a href="/bundle/">The Business Bundle</a></li>${CATALOGUE_ON ? '\n      <li><a href="/lookbook/">Browse designs</a></li>' : ''}
+      <li><a href="/bundle/">The Business Bundle</a></li>${CATALOGUE_ON ? '\n      <li><a href="/templates/">Browse designs</a></li>' : ''}
     </ul></nav>
     <nav aria-label="Company"><h2 class="foot-h">Company</h2><ul>
       <li><a href="/about/">About</a></li>
