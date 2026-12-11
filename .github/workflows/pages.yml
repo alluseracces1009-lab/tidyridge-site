@@ -1,0 +1,46 @@
+# Allowlisted GitHub Pages deploy for tidyridge.in.
+# Only the files listed in .github/publish-allowlist.json are copied into _site/
+# and uploaded; the script fails on credentials or internal-planning text.
+# verify: every push and pull request (no deploy).
+# deploy: pushes to main and manual runs. It only takes effect after
+#   Settings -> Pages -> Source is switched to "GitHub Actions"; until then the
+#   deploy step is expected to fail harmlessly and branch publishing continues.
+name: Pages (allowlisted)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generated pages are up to date (v3 builds only)
+        run: if [ -f build/build.mjs ]; then node build/build.mjs --check; else echo "no build step"; fi
+      - name: Build allowlisted artifact and scan it
+        run: node .github/scripts/publish.mjs
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

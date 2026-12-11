@@ -1,0 +1,7 @@
+{
+  "domain": "tidyridge.in",
+  "required": ["index.html", "CNAME"],
+  "files": ["index.html", "contact.html", "privacy.html", "refund.html", "terms.html", "404.html", "robots.txt", "sitemap.xml", "CNAME", ".nojekyll"],
+  "dirs": [],
+  "extensions": ["html", "css", "js", "json", "woff2", "txt", "svg", "png", "webp", "avif", "jpg", "xml", "pdf", "ico"]
+}
