@@ -1,24 +1,50 @@
-# Allowlisted GitHub Pages deploy. Publishes ONLY _site/ (see tests/publish-check.mjs).
-# Inactive until the founder switches Settings → Pages → Source to "GitHub Actions".
-# Manual trigger only, so nothing deploys by accident.
-name: Deploy allowlisted site
+# Allowlisted GitHub Pages deploy for tidyridge.in.
+# Publishes ONLY the files tests/publish-check.mjs copies into _site/ (an explicit
+# allowlist); build sources, tests, docs, intake images and anything else in the
+# repo never enter the artifact. The check also fails on credentials or
+# internal-planning text.
+#
+# verify : runs on every push and pull request, builds and checks the artifact, no deploy.
+# deploy : runs only on main (push or manual), after verify, and only takes effect once
+#          Settings -> Pages -> Source is set to "GitHub Actions".
+name: Pages (allowlisted)
 on:
+  push:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency: { group: pages, cancel-in-progress: false }
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  deploy:
+  verify:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: mkdir -p qa-reports && node build/build.mjs --check && node tests/publish-check.mjs
+        with:
+          node-version: 22
+      - name: Generated pages are up to date
+        run: node build/build.mjs --check
+      - name: Build allowlisted artifact and scan it
+        run: mkdir -p qa-reports && node tests/publish-check.mjs
+      - name: Show what will be published
+        run: find _site -type f | sort
       - uses: actions/upload-pages-artifact@v3
-        with: { path: _site }
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
       - id: d
         uses: actions/deploy-pages@v4

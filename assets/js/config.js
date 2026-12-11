@@ -28,7 +28,8 @@ window.TIDYRIDGE_CONFIG = {
     "bundle-setup": 4999,
     "bundle-month": 1499,
     "bundle-premium-upgrade": 4000,
-    /* proposed ~50/50 website split: NOT shown publicly until policy approval */
+    /* website instalments, founder-approved 11 Dec 2026. Not shown publicly
+       until the refund and payment policies are approved. */
     "website-starter-advance": 2000,
     "website-starter-balance": 1999,
     "website-premium-advance": 4000,
@@ -52,18 +53,33 @@ window.TIDYRIDGE_CONFIG = {
      confirm every payment in the Razorpay dashboard. */
   payments: {
     enabled: false,
+    /* Each payment button needs ALL of: payments.enabled, a verified link
+       below, the service's readiness = "available", an accepted quotation and
+       approved policies. amountKey points at the price above, so a link can be
+       checked against the approved amount before it is pasted in. */
+    plan: {
+      "website-starter-advance":        { service: "website-starter",    amountKey: "website-starter-advance" },
+      "website-starter-balance":        { service: "website-starter",    amountKey: "website-starter-balance" },
+      "website-premium-advance":        { service: "website-premium",    amountKey: "website-premium-advance" },
+      "website-premium-balance":        { service: "website-premium",    amountKey: "website-premium-balance" },
+      "whatsapp-assistant-setup":       { service: "whatsapp-assistant", amountKey: "whatsapp-assistant-setup" },
+      "whatsapp-assistant-month":       { service: "whatsapp-assistant", amountKey: "whatsapp-assistant-month", recurring: "manual-monthly-link" },
+      "review-care-month":              { service: "review-care",        amountKey: "review-care-month",        recurring: "manual-monthly-link" },
+      "bundle-setup":                   { service: "bundle",             amountKey: "bundle-setup" },
+      "bundle-month":                   { service: "bundle",             amountKey: "bundle-month",             recurring: "manual-monthly-link" },
+      "bundle-premium-upgrade":         { service: "bundle",             amountKey: "bundle-premium-upgrade" }
+    },
     links: {
       "website-starter-advance": null,
       "website-starter-balance": null,
       "website-premium-advance": null,
       "website-premium-balance": null,
-      "bundle-premium-upgrade-advance": null,
-      "bundle-premium-upgrade-balance": null,
       "whatsapp-assistant-setup": null,
       "whatsapp-assistant-month": null,
       "review-care-month": null,
       "bundle-setup": null,
-      "bundle-month": null
+      "bundle-month": null,
+      "bundle-premium-upgrade": null
     }
   },
 

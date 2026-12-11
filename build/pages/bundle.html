@@ -3,70 +3,74 @@
   "out": "bundle/index.html",
   "path": "/bundle/",
   "nav": "/bundle/",
-  "title": "The Bundle: WhatsApp assistant, Review Care and a Starter website · Tidyridge",
-  "description": "WhatsApp AI assistant and Google Review Care with a Starter website included. ₹4,999 setup + ₹1,499/month. Premium website upgrade available for ₹4,000 more.",
-  "jsonld": [{"@context":"https://schema.org","@type":"Service","name":"Tidyridge Bundle","provider":{"@type":"ProfessionalService","name":"Tidyridge","url":"https://tidyridge.in/"},"areaServed":{"@type":"Country","name":"India"}}]
+  "title": "The Business Bundle: website, WhatsApp assistant and Review Care · Tidyridge",
+  "description": "A Starter website, the WhatsApp AI assistant and Google Review Care in one plan. ₹4,999 setup + ₹1,499/month. Premium website upgrade ₹4,000.",
+  "jsonld": [{"@context":"https://schema.org","@type":"Service","name":"Tidyridge Business Bundle","provider":{"@type":"ProfessionalService","name":"Tidyridge","url":"https://tidyridge.in/"},"areaServed":{"@type":"Country","name":"India"}}]
 }
 -->
-<section class="page-hero">
+<section class="page-hero" aria-labelledby="ph">
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> / Bundle</p>
-    <p class="eyebrow">The Bundle</p>
-    <h1>Website, WhatsApp assistant and Review Care, together.</h1>
-    <p class="lede">One setup, one monthly plan. A Starter website to be found, an assistant to reply to enquiries, and Review Care to keep your Google profile active.</p>
-    <div class="price-line"><span><b>₹4,999</b> one-time setup</span><span><b>₹1,499</b> per month</span></div>
-    <!--if:interest:bundle--><div class="callout"><strong>Being finalised.</strong> The Bundle opens once the WhatsApp assistant and website delivery are ready. Register interest now; you pay nothing until your scope is confirmed.</div><!--/if-->
+    <div class="head-split">
+      <div><h1 id="ph">Be found, reply first, <em>stay trusted.</em></h1></div>
+      <div>
+        <p class="lede" style="margin-top:0">A Starter website, the WhatsApp assistant and Review Care, under one setup and one monthly plan.</p>
+        <div class="price-line" style="margin-top:var(--s5)"><span><b>{{price:bundle-setup}}</b>One-time setup</span><span><b>{{price:bundle-month}}</b>Per month</span><span><b>+{{price:bundle-premium-upgrade}}</b>Premium website upgrade</span></div>
+      </div>
+    </div>
+    <div class="bundle-diagram">
+      <div>{{icon:monitor}}<h3>Starter website</h3><p>1 page, up to 6 sections, with verified WhatsApp, call and Maps buttons.</p><span class="tag">Included · Premium +{{price:bundle-premium-upgrade}}</span><span class="plus" aria-hidden="true">+</span></div>
+      <div>{{icon:chat}}<h3>WhatsApp assistant</h3><p>Answers frequent questions and collects booking requests for your team to confirm.</p><span class="tag">Staff confirm requests</span><span class="plus" aria-hidden="true">+</span></div>
+      <div>{{icon:star}}<h3>Review Care</h3><p>Professional replies to your Google reviews and a profile kept current.</p><span class="tag">2-working-day reply target</span></div>
+    </div>
+    <!--if:interest:bundle--><div class="callout" style="max-width:none"><strong>Being finalised.</strong> The Bundle opens once the WhatsApp assistant and website delivery are ready. Register interest now; you pay nothing until your scope is confirmed in writing.</div><!--/if-->
     <div class="btn-row">
-      <!--if:interest:bundle--><a class="btn btn-primary" {{wa:Hi Tidyridge! I'd like to register interest in the Bundle.}}>{{icon:wa}}<span>Register Interest</span></a><!--/if-->
-      <!--if:available:bundle--><a class="btn btn-primary" {{wa:Hi Tidyridge! I'm interested in the Bundle.}}>{{icon:wa}}<span>Enquire on WhatsApp</span></a><!--/if-->
+      <!--if:interest:bundle--><a class="btn btn-gold" {{wa:Hi Tidyridge! I'd like to register interest in the Business Bundle.}}>{{icon:wa}}<span>Register Interest</span></a><!--/if-->
+      <!--if:available:bundle--><a class="btn btn-gold" {{wa:Hi Tidyridge! I'm interested in the Business Bundle.}}>{{icon:wa}}<span>Enquire on WhatsApp</span></a><!--/if-->
+      <a class="btn btn-outline" href="/websites/">Compare Website Packages</a>
     </div>
-    <div class="pay-box" data-pay-box hidden>
-      <p class="small">Scope already confirmed with us? Pay your setup fee here.</p>
-      <div class="btn-row" style="margin-top:var(--s3)"><a class="btn btn-secondary" data-pay="bundle-setup" data-service="bundle" hidden>Pay Bundle setup (₹4,999)</a></div>
-    </div>
+    <div class="pay-box" data-pay-box hidden><p class="small">Scope already confirmed with us? Pay your setup fee here.</p><div class="btn-row" style="margin-top:var(--s3)"><a class="btn btn-outline" data-pay="bundle-setup" data-service="bundle" hidden>Pay Bundle Setup ({{price:bundle-setup}})</a></div></div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="inc-h">
+<section class="section light" aria-labelledby="journey-h">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">What's included</p>
-      <h2 id="inc-h">Three services, one plan.</h2>
+    <div class="head-split">
+      <h2 id="journey-h">How the three work <em>together.</em></h2>
+      <p class="lede">A customer's path rarely starts and ends in one place. The Bundle covers each step.</p>
     </div>
-    <div class="grid g3 mt">
-      <article class="card"><h3>WhatsApp AI assistant</h3><p>Replies to frequent questions and collects booking requests for your team to confirm.</p><a class="textlink" href="/whatsapp-assistant/">Details</a></article>
-      <article class="card"><h3>Google Review Care</h3><p>Replies to your reviews, aimed within two working days, and a profile kept current.</p><a class="textlink" href="/review-care/">Details</a></article>
-      <article class="card"><h3>Starter website</h3><p>One page with up to six sections. Upgrade to Premium (up to five pages) for an additional ₹4,000.</p><a class="textlink" href="/websites/">Details</a></article>
-    </div>
+    <ol class="timeline four">
+      <li><b>They search</b><span>Your Google profile shows current hours and answered reviews.</span></li>
+      <li><b>They visit</b><span>Your website shows services, prices and location clearly.</span></li>
+      <li><b>They message</b><span>The assistant replies and collects a booking request.</span></li>
+      <li><b>You confirm</b><span>Your team checks availability and confirms with them.</span></li>
+    </ol>
   </div>
 </section>
 
-<section class="section alt" aria-labelledby="bill-h">
-  <div class="wrap narrow">
-    <p class="eyebrow">Billing and support</p>
-    <h2 id="bill-h">How the Bundle is charged.</h2>
-    <dl class="terms">
-      <dt>Setup fee</dt><dd>₹4,999, one-time. Covers setting up the assistant, Review Care and your Starter website.</dd>
-      <dt>Monthly fee</dt><dd>₹1,499 per month, billed in advance. Covers the assistant's running costs, Review Care, updates and support.</dd>
-      <dt>Website tier</dt><dd>Starter included. Premium upgrade: additional ₹4,000.</dd>
-      <dt>How you pay</dt><dd>Through Razorpay payment links we send after your scope is agreed. Monthly payments are not taken automatically; we send each month's link.</dd>
+<section class="section parch" aria-labelledby="bill-h">
+  <div class="wrap split" style="align-items:start">
+    <div><h2 id="bill-h">How the Bundle is <em>charged.</em></h2><p class="lede">Everything is confirmed in your written scope before you pay.</p></div>
+    <dl class="terms" style="margin-top:0">
+      <dt>Setup fee</dt><dd>{{price:bundle-setup}}, one-time. Covers setting up the assistant, Review Care and your Starter website.</dd>
+      <dt>Monthly fee</dt><dd>{{price:bundle-month}} per month, billed in advance. Covers the assistant's running costs, Review Care, updates and support.</dd>
+      <dt>Website tier</dt><dd>Starter included. Premium upgrade (up to 5 pages): {{price:bundle-premium-upgrade}} extra.</dd>
+      <dt>How you pay</dt><dd>Through Razorpay links sent after your scope is agreed. Monthly payments aren't taken automatically; we send each month's link.</dd>
       <dt>Support</dt><dd>Over WhatsApp and email. Updates to your prices, offers or timings are included.</dd>
-      <dt>Cancelling</dt><dd>Cancel before your next billing date and the plan ends at the close of the month you have paid for.</dd>
+      <dt>Cancelling</dt><dd>Cancel before your next billing date and the plan ends at the close of the month you've paid for.</dd>
       <dt>Not included</dt><dd>Anything not listed in your written scope. Extras are quoted separately before work starts.</dd>
     </dl>
   </div>
 </section>
 
-<section class="section">
+<section class="section light">
   <div class="wrap">
-    <div class="cta-band on-deep">
-      <div>
-        <h2>Interested in the Bundle?</h2>
-        <p class="lede">Tell us about your business and we'll confirm whether it's the right fit.</p>
-      </div>
+    <div class="final-cta">
+      <div><h2>Interested in the <em>Bundle?</em></h2><p class="lede">Tell us about your business and we'll confirm whether it's the right fit.</p></div>
       <div class="btn-row">
-        <!--if:interest:bundle--><a class="btn btn-primary" {{wa:Hi Tidyridge! I'd like to register interest in the Bundle.}}>{{icon:wa}}<span>Register Interest</span></a><!--/if-->
-        <!--if:available:bundle--><a class="btn btn-primary" {{wa:Hi Tidyridge! I'm interested in the Bundle.}}>{{icon:wa}}<span>Enquire on WhatsApp</span></a><!--/if-->
+        <!--if:interest:bundle--><a class="btn btn-gold" {{wa:Hi Tidyridge! I'd like to register interest in the Business Bundle.}}>{{icon:wa}}<span>Register Interest</span></a><!--/if-->
+        <!--if:available:bundle--><a class="btn btn-gold" {{wa:Hi Tidyridge! I'm interested in the Business Bundle.}}>{{icon:wa}}<span>Enquire on WhatsApp</span></a><!--/if-->
+        <a class="btn btn-outline" href="/whatsapp-assistant/">About the Assistant</a>
       </div>
     </div>
   </div>

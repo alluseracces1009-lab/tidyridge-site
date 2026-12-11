@@ -267,6 +267,19 @@ await withConfig(c => { c.catalogue.enabled = true; c.catalogue.lookbookPdf = '/
   await ctx.close();
 }
 
+// ---------- 8b. Central pricing and payment plan consistency ----------
+{
+  const vm = await import('node:vm');
+  const sb = { window: {} }; vm.runInNewContext(cfgSrc, sb); const c = sb.window.TIDYRIDGE_CONFIG; const P = c.pricing;
+  rec('pricing', 'approved prices', P['website-starter'] === 3999 && P['website-premium'] === 7999 && P['whatsapp-assistant-setup'] === 2999 && P['whatsapp-assistant-month'] === 999 && P['review-care-month'] === 799 && P['bundle-setup'] === 4999 && P['bundle-month'] === 1499 && P['bundle-premium-upgrade'] === 4000);
+  rec('pricing', 'instalments add up', P['website-starter-advance'] + P['website-starter-balance'] === P['website-starter'] && P['website-premium-advance'] + P['website-premium-balance'] === P['website-premium']);
+  rec('payments', 'every plan entry has a price, a service and a link slot', Object.entries(c.payments.plan).every(([k, v]) => v.amountKey in P && v.service in c.readiness && k in c.payments.links));
+  rec('payments', 'payments disabled and no links set', c.payments.enabled === false && Object.values(c.payments.links).every(v => v === null));
+  const html = PAGES.map(p => fs.readFileSync(path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p.slice(1)), 'utf8')).join('');
+  const inr = n => '₹' + n.toLocaleString('en-IN');
+  rec('pricing', 'no stale service prices on any page', !/₹(1,999|2,000|4,999 one-time|9,999)/.test(html.replace(/<div class="chat">[\s\S]*?<\/div>\s*<\/div>/g, '')) && html.includes(inr(P['website-starter'])));
+}
+
 // ---------- 9. Claims and secrets scan of published HTML/JS ----------
 {
   const files = [];
