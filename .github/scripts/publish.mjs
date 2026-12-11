@@ -8,6 +8,11 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, '_site');
 const A = JSON.parse(fs.readFileSync(path.join(ROOT, '.github/publish-allowlist.json'), 'utf8'));
+// Template catalogue is published only when switched on in config.js (founder sign-off).
+const vm = await import('node:vm'); const sb = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/js/config.js'), 'utf8'), sb);
+const CATALOGUE_ON = !!(sb.window.TIDYRIDGE_CONFIG.catalogue || {}).enabled;
+if (!CATALOGUE_ON) A.dirs = (A.dirs || []).filter(d => d !== 'templates' && !d.startsWith('templates/'));
 const EXT = new RegExp(`\\.(${A.extensions.join('|')})$`, 'i');
 const DENY = [
   [/\b(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*['"][^'"]{8,}/i, 'credential assignment'],
@@ -35,6 +40,7 @@ for (const rel of copied) {
 }
 const cname = fs.existsSync(path.join(OUT, 'CNAME')) ? fs.readFileSync(path.join(OUT, 'CNAME'), 'utf8').trim() : '';
 if (A.domain && cname !== A.domain) problems.push(`CNAME is "${cname}", expected "${A.domain}"`);
+console.log(`template catalogue: ${CATALOGUE_ON ? 'ON (templates/ published)' : 'OFF (templates/ not published)'}`);
 console.log(`published ${copied.length} files:`); copied.sort().forEach(f => console.log('  ' + f));
 problems.forEach(p => console.log('PROBLEM ' + p));
 process.exit(problems.length ? 1 : 0);

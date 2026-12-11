@@ -105,7 +105,9 @@
       });
       if (!items.length) return;
       renderCatalogue(cat, items);
+      if (items.length === 1) cat.querySelector("[data-cat-grid]").classList.add("single");
       cat.hidden = false;
+      if (fabWatch) $$(".tpl", cat).forEach(fabWatch);
       $$("[data-cat-fallback]").forEach(function (n) { n.hidden = true; });
       var pdf = C.catalogue.lookbookPdf;
       var pdfLink = doc.querySelector("[data-lookbook-pdf]");
@@ -186,12 +188,14 @@
   }
 
   /* ---------- Floating WhatsApp button: step aside near CTAs, footer and open menu ---------- */
-  var fab = doc.querySelector(".fab");
+  var fab = doc.querySelector(".fab"), fabWatch = null;
   if (fab && "IntersectionObserver" in window) {
     var covering = new Set();
     var setFab = function () { fab.classList.toggle("away", covering.size > 0 || (nav && nav.classList.contains("open"))); fab.setAttribute("aria-hidden", String(fab.classList.contains("away"))); fab.tabIndex = fab.classList.contains("away") ? -1 : 0; };
     var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? covering.add(e.target) : covering.delete(e.target); }); setFab(); }, { rootMargin: "0px 0px -40px 0px" });
     $$(".site-footer, .final-cta, .cta-band, .audit-card, #audit-form").forEach(function (n) { fio.observe(n); });
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? covering.add(e.target) : covering.delete(e.target); }); setFab(); });
+    fabWatch = function (n) { cio.observe(n); }; // template cards (no bottom inset: the button sits there), added once the catalogue renders
     if (toggle) toggle.addEventListener("click", function () { setTimeout(setFab, 0); });
   }
 

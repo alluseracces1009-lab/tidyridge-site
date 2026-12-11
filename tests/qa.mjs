@@ -12,7 +12,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'qa-reports');
 fs.mkdirSync(OUT, { recursive: true });
 const WIDTHS = [360, 390, 768, 1024, 1366, 1440];
-const PAGES = ['/', '/websites/', '/whatsapp-assistant/', '/review-care/', '/bundle/', '/templates/', '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
+import vmMod from 'node:vm';
+const CFG0 = (() => { const sb = { window: {} }; vmMod.runInNewContext(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'assets/js/config.js'), 'utf8'), sb); return sb.window.TIDYRIDGE_CONFIG; })();
+const CAT_ON = !!CFG0.catalogue.enabled; // catalogue goes live only after founder sign-off
+const PAGES = ['/', '/websites/', '/whatsapp-assistant/', '/review-care/', '/bundle/', ...(CAT_ON ? ['/templates/'] : []), '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
+console.log('template catalogue:', CAT_ON ? 'ON' : 'OFF (awaiting sign-off)');
 const WA_NUMBER = '919035699022';
 const results = [];
 const rec = (area, name, ok, detail = '') => { results.push({ area, name, ok, detail }); if (!ok) console.log('FAIL', area, name, detail); };
@@ -162,8 +166,14 @@ async function withConfig(mutator, url, fn, extraRoutes) {
   }
   await page.goto(BASE + '/websites/');
   rec('forms', 'website form button hidden by default', await page.locator('[data-form]:visible').count() === 0);
-  await page.waitForSelector('[data-catalogue]:not([hidden])', { timeout: 5000 }).catch(() => {});
-  rec('catalogue', 'approved template shown on /websites/ (Luxe Salon only)', await page.locator('.tpl').count() === 1 && /Luxe Salon/.test(await page.locator('.tpl h3').textContent()));
+  if (CAT_ON) {
+    await page.waitForSelector('[data-catalogue]:not([hidden])', { timeout: 5000 }).catch(() => {});
+    rec('catalogue', 'approved template shown on /websites/ (Luxe Salon only)', await page.locator('.tpl').count() === 1 && /Luxe Salon/.test(await page.locator('.tpl h3').textContent()));
+  } else {
+    rec('catalogue', 'catalogue off: no templates shown on /websites/', !(await page.locator('[data-catalogue]').isVisible()));
+    rec('catalogue', 'catalogue off: /templates/ not built', (await page.request.get(BASE + '/templates/')).status() === 404);
+    rec('catalogue', 'catalogue off: no links to /templates/ anywhere', PAGES.every(p => !fs.readFileSync(path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p.slice(1)), 'utf8').includes('href="/templates/"')));
+  }
   await page.goto(BASE + '/');
   const html = await page.content();
   rec('readiness', 'no purchase CTAs for services in development', !/Choose Starter|Choose Premium|Get the Bundle/.test(html) && /Enquire About Starter/i.test(html) && /Register Interest/i.test(html));
@@ -225,7 +235,7 @@ await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async (page
   rec('catalogue', 'template enquiry follows the contract message', new URL(enquire).searchParams.get('text') === "Hi Tidyridge! I'm interested in the Starter website with the Fixture Gym design (TR-FIT-01). My business: ", enquire);
   rec('catalogue', 'PDF link hidden when PDF not configured', !(await page.locator('[data-lookbook-pdf]').isVisible()));
 }, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
-await withConfig(c => { c.readiness['website-starter'] = 'available'; }, '/websites/', async page => {
+await withConfig(c => { c.catalogue.enabled = true; c.readiness['website-starter'] = 'available'; }, '/websites/', async page => {
   rec('catalogue', '"Select This Template" only once the package is available', await page.locator('.tpl a', { hasText: 'Select This Template' }).count() === 2);
 }, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
 await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async page => {
@@ -238,10 +248,10 @@ await withConfig(c => { c.catalogue.enabled = true; c.catalogue.pdfApproved = tr
   rec('catalogue', 'PDF link hidden when PDF returns 404', !(await page.locator('[data-lookbook-pdf]').isVisible()));
 }, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ contentType: 'application/json', body: fixture })));
 
-await withConfig(c => { c.catalogue.enabled = true; }, '/templates/', async page => {
+if (CAT_ON) await withConfig(c => { c.catalogue.enabled = true; }, '/templates/', async page => {
   rec('catalogue', 'catalogue fails to load → /templates/ shows a fallback with working links', await page.locator('[data-cat-fallback]').isVisible() && await page.locator('[data-cat-fallback] a[href="/websites/"]').count() === 1 && !(await page.locator('[data-catalogue]').isVisible()));
 }, ctx => ctx.route('**/templates/catalogue.json', r => r.fulfill({ status: 500, body: '' })));
-await withConfig(c => { c.catalogue.pdfApproved = false; c.catalogue.lookbookPdf = '/templates/catalogue.json'; }, '/templates/', async page => {
+await withConfig(c => { c.catalogue.enabled = true; c.catalogue.pdfApproved = false; c.catalogue.lookbookPdf = '/templates/catalogue.json'; }, '/websites/', async page => {
   rec('catalogue', 'PDF link hidden until pdfApproved', !(await page.locator('[data-lookbook-pdf]').isVisible()));
 });
 {
@@ -254,7 +264,21 @@ await withConfig(c => { c.catalogue.pdfApproved = false; c.catalogue.lookbookPdf
 }
 
 // ---------- 6b. Client journey: discovery → template → demo → enquiry (mobile) ----------
-{
+if (!CAT_ON) {
+  const { ctx, page, errors } = await newPage(390, { isMobile: true, hasTouch: true });
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await page.locator('.menu-toggle').click(); await page.locator('#primary-nav a', { hasText: 'Websites' }).click(); await page.waitForURL('**/websites/');
+  rec('journey', 'home → Websites via the mobile menu', new URL(page.url()).pathname === '/websites/');
+  const ask = page.locator('a', { hasText: 'Ask for Designs' });
+  rec('journey', 'designs available on request while the catalogue is off', await ask.count() === 1 && new URL(await ask.getAttribute('href')).hostname === 'wa.me');
+  await page.goto(BASE + '/websites/?template=tr-sal-01-luxe-salon&package=starter');
+  const t = new URL(await page.locator('.page-hero a[data-wa-context]').first().getAttribute('href')).searchParams.get('text');
+  rec('journey', 'template/package selection still carries into the enquiry', t.includes('Package: Starter website'), t);
+  rec('journey', 'delivery targets shown with their start condition', /5 working days/.test(await page.content()) && /10 working days/.test(await page.content()) && /advance payment is confirmed/.test(await page.content()));
+  await page.goBack(); rec('journey', 'back works', new URL(page.url()).pathname === '/websites/');
+  rec('journey', 'no JS errors along the journey', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+} else {
   const { ctx, page, errors } = await newPage(390, { isMobile: true, hasTouch: true });
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   const browse = page.locator('main a[href="/templates/"]:visible').first();
@@ -291,6 +315,17 @@ await withConfig(c => { c.catalogue.pdfApproved = false; c.catalogue.lookbookPdf
   rec('journey', 'template selection carries into the websites enquiry', t.includes('Template ID: tr-sal-01-luxe-salon') && t.includes('Package: Starter website'), t);
   rec('journey', 'no JS errors along the journey', errors.length === 0, errors.join(' | '));
   await ctx.close();
+  for (const w of [360, 390, 768]) {
+    const f = await newPage(w); await f.page.goto(BASE + '/templates/', { waitUntil: 'networkidle' });
+    let worst = 0;
+    for (let y = 0; y < 2400; y += 120) {
+      await f.page.evaluate(y => scrollTo(0, y), y); await f.page.waitForTimeout(100);
+      worst = Math.max(worst, await f.page.evaluate(() => { const b = document.querySelector('.fab'); if (b.classList.contains('away')) return 0; const a = b.getBoundingClientRect();
+        return [...document.querySelectorAll('.tpl .shots img, .tpl a')].reduce((m, e) => { const r = e.getBoundingClientRect(); return Math.max(m, Math.max(0, Math.min(a.right, r.right) - Math.max(a.left, r.left)) * Math.max(0, Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top))); }, 0); }));
+    }
+    rec('fab', `@${w} never covers template previews or buttons`, worst === 0, `${worst}px²`);
+    await f.ctx.close();
+  }
 }
 
 // ---------- 7. Audit form (no submission to WhatsApp) ----------
@@ -358,7 +393,7 @@ await withConfig(c => { c.catalogue.pdfApproved = false; c.catalogue.lookbookPdf
   const files = [];
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
     const f = path.join(d, e.name);
-    if (['node_modules', '.git', 'qa-reports', 'build', 'tests', 'docs'].includes(e.name)) return;
+    if (['node_modules', '.git', 'qa-reports', 'build', 'tests', 'docs', '_site'].includes(e.name)) return;
     e.isDirectory() ? walk(f) : /\.(html|js|json|txt|xml)$/.test(e.name) && files.push(f);
   });
   walk(ROOT);
@@ -366,6 +401,10 @@ await withConfig(c => { c.catalogue.pdfApproved = false; c.catalogue.lookbookPdf
     [/appointment (is )?confirmed|confirms? (your|the) appointment automatically|instantly booked/i, 'automatic confirmation'],
     [/we guarantee|guaranteed (higher|more|better|top)/i, 'guarantee'], [/first 5 clients/i, 'unverified scarcity'], [/premium website included|free premium/i, 'old bundle tier'], [/not yet located|blocker/i, 'internal notes'],
     [/rzp_(live|test)_[A-Za-z0-9]+|key_secret|BEGIN [A-Z ]*PRIVATE KEY/, 'secret']];
+  // Optional AI layer is disabled: no AI capability claims outside the (legally frozen) policy pages.
+  const legal = ['refund.html', 'terms.html', 'privacy.html'];
+  const aiHits = files.filter(f => !legal.includes(path.relative(ROOT, f)) && !f.includes(path.join('templates', 'demos')) && /\bAI\b(?!-generated)|artificial intelligence|smart replies/i.test(fs.readFileSync(f, 'utf8').replace(/AI-generated illustrations \(OpenAI\)/g, ''))).map(f => path.relative(ROOT, f));
+  rec('claims', 'no AI capability claims while the AI layer is off', aiHits.length === 0, aiHits.join(', '));
   for (const [re, label] of banned) {
     const hits = files.filter(f => re.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(ROOT, f));
     rec('claims', `no "${label}" on the public site`, hits.length === 0, hits.join(', '));

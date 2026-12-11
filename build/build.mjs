@@ -109,7 +109,7 @@ function layout(meta, body) {
   const url = SITE + meta.path;
   const robots = meta.noindex ? '<meta name="robots" content="noindex, follow">\n' : '';
   const canonical = meta.noindex ? '' : `<link rel="canonical" href="${meta.canonical ? SITE + meta.canonical : url}">\n`;
-  const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Tidyridge', url: SITE + '/', email: EMAIL, telephone: '+91-90356-99022', areaServed: { '@type': 'Country', name: 'India' }, description: 'Websites, WhatsApp AI enquiry assistants and Google Review Care for local businesses in India. Set up remotely.' };
+  const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Tidyridge', url: SITE + '/', email: EMAIL, telephone: '+91-90356-99022', areaServed: { '@type': 'Country', name: 'India' }, description: 'Websites, WhatsApp enquiry assistants and Google Review Care for local businesses in India. Set up remotely.' };
   const ld = [meta.path === '/' ? org : null, ...(meta.jsonld || [])].filter(Boolean)
     .map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   const navLinks = NAV.map(([href, label]) => `<li><a href="${href}"${meta.nav === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
@@ -166,7 +166,7 @@ ${body.trim()}
     </div>
     <nav aria-label="Services"><h2 class="foot-h">Services</h2><ul>
       <li><a href="/websites/">Business websites</a></li>
-      <li><a href="/whatsapp-assistant/">WhatsApp AI assistant</a></li>
+      <li><a href="/whatsapp-assistant/">WhatsApp enquiry assistant</a></li>
       <li><a href="/review-care/">Google Review Care</a></li>
       <li><a href="/bundle/">The Business Bundle</a></li>${CATALOGUE_ON ? '\n      <li><a href="/templates/">Browse designs</a></li>' : ''}
     </ul></nav>
@@ -214,7 +214,7 @@ function render(file) {
 const outputs = [];
 for (const f of fs.readdirSync(path.join(ROOT, 'build/pages')).filter(f => f.endsWith('.html')).sort()) {
   const { meta, html } = render(path.join(ROOT, 'build/pages', f));
-  if (meta.requires === 'catalogue' && !CATALOGUE_ON) continue; // never publish unfinished pages
+  if (meta.requires === 'catalogue' && !CATALOGUE_ON) { if (meta.out && fs.existsSync(path.join(ROOT, meta.out))) fs.rmSync(path.join(ROOT, meta.out)); continue; } // never publish unfinished pages (and remove a stale copy)
   outputs.push({ meta, file: path.join(ROOT, meta.out), html });
 }
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
