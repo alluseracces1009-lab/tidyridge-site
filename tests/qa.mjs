@@ -131,6 +131,19 @@ for (const p of PAGES) {
   await nojs.ctx.close();
 }
 
+// ---------- 3b. Floating WhatsApp button never covers content ----------
+for (const w of [360, 390, 768]) {
+  const { ctx, page } = await newPage(w);
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  rec('fab', `@${w} visible at top`, !(await page.locator('.fab').evaluate(e => e.classList.contains('away'))));
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(500);
+  rec('fab', `@${w} steps aside over footer`, await page.locator('.fab').evaluate(e => e.classList.contains('away') && e.tabIndex === -1));
+  await page.locator('#audit-form').scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+  const overlap = await page.evaluate(() => { const f = document.querySelector('.fab'); if (f.classList.contains('away')) return false; const a = f.getBoundingClientRect(); return [...document.querySelectorAll('#audit-form button, #audit-form input')].some(el => { const b = el.getBoundingClientRect(); return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom); }); });
+  rec('fab', `@${w} does not cover the audit form`, !overlap);
+  await ctx.close();
+}
+
 // ---------- 4. Readiness, payments, forms ----------
 const cfgSrc = fs.readFileSync(path.join(ROOT, 'assets/js/config.js'), 'utf8');
 async function withConfig(mutator, url, fn, extraRoutes) {

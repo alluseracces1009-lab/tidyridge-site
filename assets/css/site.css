@@ -557,3 +557,51 @@ html{-webkit-tap-highlight-color:rgba(23,125,112,.18)}
 .night .terms dt,.dark .terms dt{color:#fff}
 .on-dark-terms,.on-dark-terms dt,.on-dark-terms dd{border-color:var(--line-dark)!important}
 .on-dark-terms dd{color:var(--on-dark-2)}
+/* legal + contact layouts */
+.legal-hero{padding:clamp(48px,6vw,88px) 0 clamp(40px,5vw,64px)}
+.legal-hero h1{font-size:clamp(2.4rem,1.6rem + 2.6vw,3.8rem);max-width:none}
+.legal-hero .updated{color:var(--on-dark-2);margin-top:var(--s3);font-size:.95rem}
+.legal-body{padding-top:clamp(40px,5vw,72px)}
+.legal-body .legal>h2:first-of-type{margin-top:var(--s5)}
+.contact-cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin:0 0 var(--s7)}
+@media (max-width:760px){.contact-cards{grid-template-columns:1fr}}
+.contact-cards li{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-width:0}
+.contact-cards .k{font:600 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.contact-cards .v{font:500 1.25rem/1.25 var(--display);color:var(--ink);overflow-wrap:anywhere;text-decoration:none}
+.contact-cards a.v:hover{color:var(--teal-ink);text-decoration:underline}
+.contact-cards .s{font-size:.92rem;color:var(--muted)}
+/* v3 refinement pass */
+:root{--muted:#4C5651;--on-dark-3:#B4C4BE}
+.section{padding:clamp(60px,7.5vw,108px) 0}
+.small,.note{font-size:.92rem}
+.disclose{font-size:.8rem}
+/* concrete benefits strip */
+.benefits{background:var(--parch);border-bottom:1px solid var(--line)}
+.benefit-row{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:b}
+.benefit-row li{counter-increment:b;padding:clamp(22px,3vw,34px) clamp(16px,2.4vw,32px) clamp(22px,3vw,34px) 0;border-right:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;column-gap:14px}
+.benefit-row li+li{padding-left:clamp(16px,2.4vw,32px)}
+.benefit-row li:last-child{border-right:0}
+.benefit-row li::before{content:counter(b,decimal-leading-zero);grid-row:span 2;font:500 1.05rem/1.5 var(--display);color:var(--gold-ink)}
+.benefit-row b{font:500 1.2rem/1.25 var(--display);color:var(--ink)}
+.benefit-row span{font-size:.95rem;color:var(--ink-2);margin-top:6px}
+@media (max-width:900px){.benefit-row{grid-template-columns:1fr}.benefit-row li,.benefit-row li+li{border-right:0;border-bottom:1px solid var(--line);padding-left:0}.benefit-row li:last-child{border-bottom:0}}
+/* hero depth: contact shadows, screen glare, ambient light on the desk */
+.laptop::after{content:"";position:absolute;left:4%;right:4%;bottom:-18px;height:26px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%);filter:blur(4px);z-index:-1}
+.laptop .screen{position:relative}
+.laptop .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.phone::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:20px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.6),transparent 70%);filter:blur(3px);z-index:-1}
+.phone .body{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 2px 0 0 rgba(255,255,255,.06)}
+.hero-art::before{content:"";position:absolute;right:8%;top:8%;width:55%;height:70%;background:radial-gradient(closest-side,rgba(232,186,118,.30),transparent);filter:blur(10px);z-index:0;pointer-events:none}
+.hero-art.has-photo::before{display:none}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0%,rgba(7,26,23,.35) 30%,transparent 60%),linear-gradient(0deg,rgba(7,26,23,.45),transparent 30%)}
+.hero-photo{overflow:hidden}
+/* websites tile phone */
+.tile-phone{align-self:center;justify-self:center;width:min(220px,62%)}
+.tile-phone .body{background:#111414;border-radius:30px;padding:7px;box-shadow:0 30px 50px -26px rgba(7,26,23,.7)}
+.tile-phone img{border-radius:23px;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.tile-phone figcaption{font-size:.8rem;color:var(--muted);margin-top:12px;text-align:center}
+/* floating WhatsApp button never covers content */
+.fab{transition:opacity .25s,transform .25s}
+.fab.away{opacity:0;transform:translateY(12px);pointer-events:none}
+@media (max-width:640px){.fab{width:52px;height:52px;right:14px;bottom:14px}.site-footer{padding-bottom:88px}}
+.bundle-diagram .bd-h{font-size:1.5rem;color:#fff;line-height:1.12}

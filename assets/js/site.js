@@ -183,6 +183,16 @@
     apply();
   }
 
+  /* ---------- Floating WhatsApp button: step aside near CTAs, footer and open menu ---------- */
+  var fab = doc.querySelector(".fab");
+  if (fab && "IntersectionObserver" in window) {
+    var covering = new Set();
+    var setFab = function () { fab.classList.toggle("away", covering.size > 0 || (nav && nav.classList.contains("open"))); fab.setAttribute("aria-hidden", String(fab.classList.contains("away"))); fab.tabIndex = fab.classList.contains("away") ? -1 : 0; };
+    var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? covering.add(e.target) : covering.delete(e.target); }); setFab(); }, { rootMargin: "0px 0px -40px 0px" });
+    $$(".site-footer, .final-cta, .cta-band, .audit-card, #audit-form").forEach(function (n) { fio.observe(n); });
+    if (toggle) toggle.addEventListener("click", function () { setTimeout(setFab, 0); });
+  }
+
   /* ---------- Gentle reveal ---------- */
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });

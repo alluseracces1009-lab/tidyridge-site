@@ -1,12 +1,10 @@
 # Allowlisted GitHub Pages deploy for tidyridge.in.
-# Publishes ONLY the files tests/publish-check.mjs copies into _site/ (an explicit
-# allowlist); build sources, tests, docs, intake images and anything else in the
-# repo never enter the artifact. The check also fails on credentials or
-# internal-planning text.
-#
-# verify : runs on every push and pull request, builds and checks the artifact, no deploy.
-# deploy : runs only on main (push or manual), after verify, and only takes effect once
-#          Settings -> Pages -> Source is set to "GitHub Actions".
+# Only the files listed in .github/publish-allowlist.json are copied into _site/
+# and uploaded; the script fails on credentials or internal-planning text.
+# verify: every push and pull request (no deploy).
+# deploy: pushes to main and manual runs. It only takes effect after
+#   Settings -> Pages -> Source is switched to "GitHub Actions"; until then the
+#   deploy step is expected to fail harmlessly and branch publishing continues.
 name: Pages (allowlisted)
 on:
   push:
@@ -25,12 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generated pages are up to date
-        run: node build/build.mjs --check
+      - name: Generated pages are up to date (v3 builds only)
+        run: if [ -f build/build.mjs ]; then node build/build.mjs --check; else echo "no build step"; fi
       - name: Build allowlisted artifact and scan it
-        run: mkdir -p qa-reports && node tests/publish-check.mjs
-      - name: Show what will be published
-        run: find _site -type f | sort
+        run: node .github/scripts/publish.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

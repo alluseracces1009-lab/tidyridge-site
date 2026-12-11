@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node build/build.mjs",
     "check": "node build/build.mjs --check",
-    "qa": "node build/build.mjs --check && node tests/qa.mjs"
+    "qa": "node build/build.mjs --check && node tests/qa.mjs && node .github/scripts/publish.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
