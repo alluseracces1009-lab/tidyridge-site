@@ -15,7 +15,9 @@ const WIDTHS = [360, 390, 768, 1024, 1366, 1440];
 import vmMod from 'node:vm';
 const CFG0 = (() => { const sb = { window: {} }; vmMod.runInNewContext(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'assets/js/config.js'), 'utf8'), sb); return sb.window.TIDYRIDGE_CONFIG; })();
 const CAT_ON = !!CFG0.catalogue.enabled; // catalogue goes live only after founder sign-off
-const PAGES = ['/', '/websites/', '/whatsapp-assistant/', '/review-care/', '/bundle/', ...(CAT_ON ? ['/templates/'] : []), '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
+const SHOWN = svc => CFG0.readiness[svc] !== 'hidden'; // paused services leave the public site
+const PAUSED_PAGES = ['whatsapp-assistant', 'review-care', 'bundle'].filter(s => !SHOWN(s)).map(s => `/${s}/`);
+const PAGES = ['/', '/websites/', ...['whatsapp-assistant', 'review-care', 'bundle'].filter(SHOWN).map(s => `/${s}/`), ...(CAT_ON ? ['/templates/'] : []), '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
 console.log('template catalogue:', CAT_ON ? 'ON' : 'OFF (awaiting sign-off)');
 const WA_NUMBER = '919035699022';
 const results = [];
@@ -120,12 +122,12 @@ for (const p of PAGES) {
   rec('menu', 'focus moves into menu', await page.evaluate(() => !!document.activeElement.closest('#primary-nav')));
   await page.keyboard.press('Escape');
   rec('menu', 'Esc closes and returns focus', (await t.getAttribute('aria-expanded')) === 'false' && await page.evaluate(() => document.activeElement.classList.contains('menu-toggle')));
-  await t.click(); await page.locator('#primary-nav a', { hasText: 'Review Care' }).click();
-  await page.waitForURL('**/review-care/');
-  rec('menu', 'menu link navigates', page.url().endsWith('/review-care/'));
+  await t.click(); await page.locator('#primary-nav a', { hasText: 'About' }).click();
+  await page.waitForURL('**/about/');
+  rec('menu', 'menu link navigates', page.url().endsWith('/about/'));
   await page.goBack(); rec('history', 'back returns to home', new URL(page.url()).pathname === '/');
-  await page.goForward(); rec('history', 'forward returns to Review Care', page.url().endsWith('/review-care/'));
-  await page.reload(); rec('history', 'refresh keeps page', page.url().endsWith('/review-care/') && await page.locator('h1').count() === 1);
+  await page.goForward(); rec('history', 'forward returns to About', page.url().endsWith('/about/'));
+  await page.reload(); rec('history', 'refresh keeps page', page.url().endsWith('/about/') && await page.locator('h1').count() === 1);
   await ctx.close();
   const d = await newPage(1366); await d.page.goto(BASE + '/');
   rec('menu', 'desktop nav visible, toggle hidden', await d.page.locator('#primary-nav').isVisible() && !(await d.page.locator('.menu-toggle').isVisible()));
@@ -142,9 +144,11 @@ for (const w of [360, 390, 768]) {
   rec('fab', `@${w} visible at top`, !(await page.locator('.fab').evaluate(e => e.classList.contains('away'))));
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(500);
   rec('fab', `@${w} steps aside over footer`, await page.locator('.fab').evaluate(e => e.classList.contains('away') && e.tabIndex === -1));
+  if (SHOWN('review-care')) {
   await page.locator('#audit-form').scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
   const overlap = await page.evaluate(() => { const f = document.querySelector('.fab'); if (f.classList.contains('away')) return false; const a = f.getBoundingClientRect(); return [...document.querySelectorAll('#audit-form button, #audit-form input')].some(el => { const b = el.getBoundingClientRect(); return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom); }); });
   rec('fab', `@${w} does not cover the audit form`, !overlap);
+  }
   await ctx.close();
 }
 
@@ -159,7 +163,7 @@ async function withConfig(mutator, url, fn, extraRoutes) {
 }
 {
   const { ctx, page } = await newPage(1366);
-  for (const p of ['/whatsapp-assistant/', '/review-care/', '/bundle/']) {
+  for (const p of ['/whatsapp-assistant/', '/review-care/', '/bundle/'].filter(p => PAGES.includes(p))) {
     await page.goto(BASE + p);
     rec('payments', `${p} no payment button by default`, await page.locator('[data-pay]:visible').count() === 0);
     rec('payments', `${p} no pay box by default`, await page.locator('[data-pay-box]:visible').count() === 0);
@@ -176,12 +180,29 @@ async function withConfig(mutator, url, fn, extraRoutes) {
   }
   await page.goto(BASE + '/');
   const html = await page.content();
-  rec('readiness', 'no purchase CTAs for services in development', !/Choose Starter|Choose Premium|Get the Bundle/.test(html) && /Enquire About Starter/i.test(html) && /Register Interest/i.test(html));
-  rec('readiness', 'status labels shown for services in development', (html.match(/status soon/g) || []).length >= 4);
+  const R = CFG0.readiness;
+  for (const [svc, label] of [['website-starter', 'Starter'], ['website-premium', 'Premium']]) {
+    const want = R[svc] === 'available' ? `Choose ${label}` : `Enquire About ${label}`;
+    const cta = page.locator('#pricing a', { hasText: want });
+    rec('readiness', `${svc} (${R[svc]}): "${want}" goes to a WhatsApp quote, not a payment`, await cta.count() === 1 && new URL(await cta.getAttribute('href')).hostname === 'wa.me');
+  }
+  rec('readiness', 'no Bundle purchase CTA', !/Get the Bundle/.test(html));
+  for (const pp of PAUSED_PAGES) {
+    rec('readiness', `paused ${pp}: no links to it on any public page`, PAGES.every(p => !fs.readFileSync(path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p.slice(1)), 'utf8').includes(`href="${pp}"`)));
+    const r = await page.request.get(BASE + pp); const meta = await r.text();
+    await page.goto(BASE + pp).catch(() => {});
+    rec('readiness', `paused ${pp}: old URL is a noindex redirect to /websites/`, r.status() === 200 && /noindex/.test(meta) && /url=\/websites\//.test(meta) && (await page.waitForURL('**/websites/', { timeout: 5000 }).then(() => true).catch(() => false)));
+  }
+  if (PAUSED_PAGES.length === 3) {
+    const pub = PAGES.map(p => fs.readFileSync(path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p.slice(1)), 'utf8')).filter((_, i) => !['/refund.html', '/terms.html', '/privacy.html'].includes(PAGES[i])).join('');
+    rec('readiness', 'websites-only: no assistant, Review Care or Bundle promotion on public pages', !/WhatsApp (enquiry )?assistant|Review Care|Business Bundle|per month|\/mo</i.test(pub.replace(/<script[\s\S]*?<\/script>/g, '')));
+    rec('payments', 'websites-only: no payment buttons or Razorpay links on any public page', !/data-pay=|rzp\.io|razorpay\.me|pages\.razorpay/.test(pub));
+  }
   await page.goto(BASE + '/contact.html');
   rec('redirect', '/contact.html forwards to /contact/', (await page.waitForURL('**/contact/', { timeout: 5000 }).then(() => true).catch(() => false)));
   await ctx.close();
 }
+if (SHOWN('review-care') && SHOWN('bundle')) {
 await withConfig(c => { c.payments.enabled = true; c.payments.links['review-care-month'] = 'https://rzp.io/rzp/TESTONLY'; }, '/review-care/', async page => {
   rec('payments', 'valid link + available + enabled → button shown', await page.locator('[data-pay="review-care-month"]').isVisible());
   rec('payments', 'button points to the configured link', (await page.locator('[data-pay="review-care-month"]').getAttribute('href')) === 'https://rzp.io/rzp/TESTONLY');
@@ -195,6 +216,7 @@ await withConfig(c => { c.payments.enabled = true; c.payments.links['bundle-setu
 await withConfig(c => { c.payments.enabled = false; c.payments.links['review-care-month'] = 'https://rzp.io/rzp/TESTONLY'; }, '/review-care/', async page => {
   rec('payments', 'payments.enabled=false → hidden', !(await page.locator('[data-pay="review-care-month"]').isVisible()));
 });
+}
 await withConfig(c => { c.forms['website-enquiry'] = { enabled: true, url: 'https://docs.google.com/forms/d/e/TESTFORM/viewform', prefill: { template: 'entry.222', package: 'entry.111' } }; }, '/websites/?template=tr-sal-01-luxe-salon&package=starter', async page => {
   const href = await page.locator('[data-form="website-enquiry"]').getAttribute('href');
   rec('forms', 'enabled form shown with verified prefill', await page.locator('[data-form="website-enquiry"]').isVisible() && href.includes('entry.222=tr-sal-01-luxe-salon') && href.includes('entry.111=Starter+website'), href);
@@ -220,7 +242,7 @@ await withConfig(c => { c.forms['website-enquiry'] = { enabled: true, url: 'http
 
 // ---------- 6. Catalogue rendering with fixture ----------
 const fixture = fs.readFileSync(path.join(ROOT, 'tests/fixtures/catalogue.sample.json'), 'utf8');
-await withConfig(c => { c.catalogue.enabled = true; }, '/websites/', async (page, errors) => {
+await withConfig(c => { c.readiness["website-starter"] = "interest"; c.readiness["website-premium"] = "interest"; c.catalogue.enabled = true; }, '/websites/', async (page, errors) => {
   rec('catalogue', 'renders only approved, safe entries (2 of 4)', await page.locator('.tpl').count() === 2);
   rec('catalogue', 'no script injection', await page.evaluate(() => !document.querySelector('.tpl img[onerror]') && !window.__xss));
   rec('catalogue', 'industry filter present', await page.locator('[aria-label="industry"] button').count() === 3);
@@ -298,13 +320,14 @@ if (!CAT_ON) {
   rec('journey', 'demo has no live WhatsApp/phone links', await demo.locator('a[href^="https://wa.me"], a[href^="tel:"]').count() === 0);
   rec('journey', 'demo has no horizontal overflow on mobile', await demo.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
   await demo.close();
-  const cta = page.locator('.tpl a', { hasText: 'Ask About This Design' });
+  const CTA_TEXT = CFG0.readiness['website-starter'] === 'available' ? 'Select This Template' : 'Ask About This Design';
+  const cta = page.locator('.tpl a', { hasText: CTA_TEXT });
   const msg = new URL(await cta.getAttribute('href'));
   rec('journey', 'enquiry goes to Tidyridge WhatsApp with the contract message', msg.hostname === 'wa.me' && msg.pathname === '/' + WA_NUMBER && msg.searchParams.get('text') === "Hi Tidyridge! I'm interested in the Starter website with the Luxe Salon design (TR-SAL-01). My business: ");
   rec('journey', 'CTA is a large enough touch target', await cta.evaluate(e => { const r = e.getBoundingClientRect(); return r.height >= 44 || r.height >= 24 && r.width >= 120; }));
   rec('journey', 'price shown matches the package', /Starter website · ₹3,999 one-time/.test(await page.locator('.tpl .pkg-price').textContent()));
   rec('journey', 'no payment buttons or forms on /templates/', await page.locator('[data-pay]:visible, [data-pay-box]:visible, [data-form]:visible, form:visible').count() === 0);
-  rec('journey', 'no "Select This Template" while packages are enquiry-only', await page.locator('text=Select This Template').count() === 0);
+  rec('journey', `CTA matches package readiness ("${CTA_TEXT}")`, await page.locator('.tpl a', { hasText: CTA_TEXT === 'Select This Template' ? 'Ask About This Design' : 'Select This Template' }).count() === 0);
   await page.goBack(); rec('journey', 'back returns home', new URL(page.url()).pathname === '/');
   await page.goForward(); rec('journey', 'forward returns to /templates/', new URL(page.url()).pathname === '/templates/');
   await page.goto(BASE + '/templates/?industry=%3Cx%3E&tier=gold', { waitUntil: 'networkidle' });
@@ -329,7 +352,7 @@ if (!CAT_ON) {
 }
 
 // ---------- 7. Audit form (no submission to WhatsApp) ----------
-{
+if (SHOWN('review-care')) {
   const { ctx, page } = await newPage(390);
   await page.goto(BASE + '/');
   let opened = null;

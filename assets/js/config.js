@@ -39,9 +39,9 @@ window.TIDYRIDGE_CONFIG = {
   readiness: {
     "website-starter": "available",    // founder opened website orders, 12 Dec 2026 (payment by private link per quote)
     "website-premium": "available",    // founder opened website orders, 12 Dec 2026 (payment by private link per quote)
-    "whatsapp-assistant": "interest",  // backend MVP tested locally only, not deployed or live-verified: enquiry-only, never paid
-    "review-care": "available",        // enquiries open; paid activation stays off until readiness is verified
-    "bundle": "interest"               // blocked until the assistant exists: enquiry-only, never paid
+    "whatsapp-assistant": "hidden",  // PAUSED 12 Dec 2026: websites-only focus. Code kept; set back to "interest" to show again.
+    "review-care": "hidden",  // PAUSED 12 Dec 2026: websites-only focus. Code kept; set back to "interest" to show again.
+    "bundle": "hidden"  // PAUSED 12 Dec 2026: websites-only focus. Code kept; set back to "interest" to show again.
   },
 
   /* Razorpay Payment Links. Leave null until the founder has created the link in

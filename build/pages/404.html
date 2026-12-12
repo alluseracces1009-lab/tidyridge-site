@@ -4,7 +4,8 @@
   "path": "/404.html",
   "noindex": true,
   "title": "Page not found · Tidyridge",
-  "description": "This page could not be found. Find Tidyridge websites, the WhatsApp assistant, Review Care and the Business Bundle here."
+  "description": "This page could not be found. Find Tidyridge websites, the WhatsApp assistant, Review Care and the Business Bundle here.",
+  "descriptionSiteOnly": "This page could not be found. Find Tidyridge website packages and designs here."
 }
 -->
 <section class="page-hero" aria-labelledby="ph">
@@ -19,8 +20,9 @@
   <div class="wrap">
     <ul class="trust-grid" style="margin-top:0">
       <li>{{icon:monitor}}<b><a href="/websites/">Business websites</a></b><span>Starter {{price:website-starter}} · Premium {{price:website-premium}}</span></li>
-      <li>{{icon:chat}}<b><a href="/whatsapp-assistant/">WhatsApp assistant</a></b><span>Enquiries and booking requests</span></li>
-      <li>{{icon:star}}<b><a href="/review-care/">Review Care</a></b><span>{{price:review-care-month}} per month</span></li>
+      <!--shown:whatsapp-assistant--><li>{{icon:chat}}<b><a href="/whatsapp-assistant/">WhatsApp assistant</a></b><span>Enquiries and booking requests</span></li><!--/shown:whatsapp-assistant-->
+      <!--shown:review-care--><li>{{icon:star}}<b><a href="/review-care/">Review Care</a></b><span>{{price:review-care-month}} per month</span></li><!--/shown:review-care--><!--if:catalogue-->
+      <li>{{icon:layers}}<b><a href="/templates/">Website designs</a></b><span>Browse templates with live demos</span></li><!--/if-->
       <li>{{icon:phone}}<b><a href="/contact/">Contact</a></b><span>WhatsApp and email</span></li>
     </ul>
   </div>

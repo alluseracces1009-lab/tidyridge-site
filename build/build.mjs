@@ -13,6 +13,9 @@
 //   {{img:path|alt|sizes|class|eager}} responsive <img> from assets/img/<path>-<w>.webp
 //                                   (renders nothing if the asset is missing)
 //   <!--if:available:svc-->…<!--/if-->   readiness blocks (also interest|hidden)
+//   <!--shown:svc-->…<!--/shown:svc-->   section shown unless the service is hidden (can wrap other blocks)
+//   <!--siteonly-->…<!--/siteonly-->     only while every non-website service is hidden (nositeonly: the opposite)
+//   page meta "service": when that service is hidden the page becomes a noindex redirect to /websites/
 //   <!--if:catalogue-->…<!--/if-->  only when the catalogue is enabled (<!--if:nocatalogue--> too)
 //   <!--if:img:path-->…<!--/if-->   only when that image exists (and <!--if:noimg:path-->)
 import fs from 'node:fs';
@@ -38,11 +41,13 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 
+const SHOWN = svc => READY[svc] !== 'hidden'; // paused services stay in the code but leave the public site
+const SITE_ONLY = !['whatsapp-assistant', 'review-care', 'bundle'].some(SHOWN); // websites-only positioning
 const NAV = [
   ['/websites/', 'Websites'],
-  ['/whatsapp-assistant/', 'WhatsApp Assistant'],
-  ['/review-care/', 'Review Care'],
-  ['/bundle/', 'Bundle'],
+  ...(SHOWN('whatsapp-assistant') ? [['/whatsapp-assistant/', 'WhatsApp Assistant']] : []),
+  ...(SHOWN('review-care') ? [['/review-care/', 'Review Care']] : []),
+  ...(SHOWN('bundle') ? [['/bundle/', 'Bundle']] : []),
   ['/#pricing', 'Pricing'],
   ['/about/', 'About'],
   ...(CATALOGUE_ON ? [['/templates/', 'Browse Designs']] : []),
@@ -109,7 +114,7 @@ function layout(meta, body) {
   const url = SITE + meta.path;
   const robots = meta.noindex ? '<meta name="robots" content="noindex, follow">\n' : '';
   const canonical = meta.noindex ? '' : `<link rel="canonical" href="${meta.canonical ? SITE + meta.canonical : url}">\n`;
-  const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Tidyridge', url: SITE + '/', email: EMAIL, telephone: '+91-90356-99022', areaServed: { '@type': 'Country', name: 'India' }, description: 'Websites, WhatsApp enquiry assistants and Google Review Care for local businesses in India. Set up remotely.' };
+  const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Tidyridge', url: SITE + '/', email: EMAIL, telephone: '+91-90356-99022', areaServed: { '@type': 'Country', name: 'India' }, description: SITE_ONLY ? 'Premium, mobile-first websites for Indian brands and local businesses. Built remotely across India.' : 'Websites, WhatsApp enquiry assistants and Google Review Care for local businesses in India. Set up remotely.' };
   const ld = [meta.path === '/' ? org : null, ...(meta.jsonld || [])].filter(Boolean)
     .map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   const navLinks = NAV.map(([href, label]) => `<li><a href="${href}"${meta.nav === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
@@ -160,15 +165,13 @@ ${body.trim()}
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="brand" href="/">${mark}<span translate="no">Tidyridge</span></a>
-      <p>Professional websites, WhatsApp enquiry assistants and Google Review Care for local businesses. Set up remotely, anywhere in India.</p>
+      <p>${SITE_ONLY ? 'Premium, mobile-first websites for Indian brands and local businesses. Built remotely, anywhere in India.' : 'Professional websites, WhatsApp enquiry assistants and Google Review Care for local businesses. Set up remotely, anywhere in India.'}</p>
       <p class="small">Tidyridge is operated by an individual seller based in Bengaluru, Karnataka.</p>
       <p class="small">Photographs are AI-generated illustrations (OpenAI). Website previews show real Tidyridge templates with fictional demo businesses.</p>
     </div>
     <nav aria-label="Services"><h2 class="foot-h">Services</h2><ul>
       <li><a href="/websites/">Business websites</a></li>
-      <li><a href="/whatsapp-assistant/">WhatsApp enquiry assistant</a></li>
-      <li><a href="/review-care/">Google Review Care</a></li>
-      <li><a href="/bundle/">The Business Bundle</a></li>${CATALOGUE_ON ? '\n      <li><a href="/templates/">Browse designs</a></li>' : ''}
+${SHOWN('whatsapp-assistant') ? '\n      <li><a href="/whatsapp-assistant/">WhatsApp enquiry assistant</a></li>' : ''}${SHOWN('review-care') ? '\n      <li><a href="/review-care/">Google Review Care</a></li>' : ''}${SHOWN('bundle') ? '\n      <li><a href="/bundle/">The Business Bundle</a></li>' : ''}${CATALOGUE_ON ? '\n      <li><a href="/templates/">Browse designs</a></li>' : ''}
     </ul></nav>
     <nav aria-label="Company"><h2 class="foot-h">Company</h2><ul>
       <li><a href="/about/">About</a></li>
@@ -196,7 +199,14 @@ function render(file) {
   const m = src.match(/^<!--\s*([\s\S]*?)\s*-->\s*/);
   if (!m) throw new Error(`${file}: missing metadata comment`);
   const meta = JSON.parse(m[1]);
+  if (SITE_ONLY) for (const k of ['title', 'description', 'ogTitle']) if (meta[k + 'SiteOnly']) meta[k] = meta[k + 'SiteOnly'];
   let body = src.slice(m[0].length);
+  // Section-level blocks (may contain other blocks): <!--shown:svc-->…<!--/shown:svc--> and <!--siteonly-->…<!--/siteonly--> (or nositeonly)
+  body = body.replace(/<!--shown:([a-z-]+)-->([\s\S]*?)<!--\/shown:\1-->/g, (_, svc, inner) => {
+    if (!(svc in READY)) throw new Error(`${file}: unknown service ${svc}`);
+    return SHOWN(svc) ? inner : '';
+  });
+  body = body.replace(/<!--(no)?siteonly-->([\s\S]*?)<!--\/\1siteonly-->/g, (_, no, inner) => (SITE_ONLY !== !!no) ? inner : '');
   body = body.replace(/<!--if:(available|interest|hidden):([a-z-]+)-->([\s\S]*?)<!--\/if-->/g, (_, state, svc, inner) => {
     if (!(svc in READY)) throw new Error(`${file}: unknown service ${svc}`);
     return READY[svc] === state ? inner : '';
@@ -213,7 +223,13 @@ function render(file) {
 
 const outputs = [];
 for (const f of fs.readdirSync(path.join(ROOT, 'build/pages')).filter(f => f.endsWith('.html')).sort()) {
-  const { meta, html } = render(path.join(ROOT, 'build/pages', f));
+  let { meta, html } = render(path.join(ROOT, 'build/pages', f));
+  if (meta.service && !(meta.service in READY)) throw new Error(`${f}: unknown service ${meta.service}`);
+  if (meta.service && !SHOWN(meta.service)) { // paused: keep the URL working, send visitors to websites, keep it out of search
+    const m2 = { out: meta.out, path: meta.path, redirect: '/websites/', noindex: true, title: 'Tidyridge websites', description: 'This page has moved. See Tidyridge website packages.' };
+    html = layout(m2, '<section class="section light"><div class="wrap narrow"><h1>This page has moved.</h1><p class="lede">See our <a href="/websites/">website packages</a>.</p></div></section>');
+    meta = m2;
+  }
   if (meta.requires === 'catalogue' && !CATALOGUE_ON) { if (meta.out && fs.existsSync(path.join(ROOT, meta.out))) fs.rmSync(path.join(ROOT, meta.out)); continue; } // never publish unfinished pages (and remove a stale copy)
   outputs.push({ meta, file: path.join(ROOT, meta.out), html });
 }
