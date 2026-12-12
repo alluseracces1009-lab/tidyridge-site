@@ -17,7 +17,7 @@ const CFG0 = (() => { const sb = { window: {} }; vmMod.runInNewContext(fs.readFi
 const CAT_ON = !!CFG0.catalogue.enabled; // catalogue goes live only after founder sign-off
 const SHOWN = svc => CFG0.readiness[svc] !== 'hidden'; // paused services leave the public site
 const PAUSED_PAGES = ['whatsapp-assistant', 'review-care', 'bundle'].filter(s => !SHOWN(s)).map(s => `/${s}/`);
-const PAGES = ['/', '/websites/', ...['whatsapp-assistant', 'review-care', 'bundle'].filter(SHOWN).map(s => `/${s}/`), ...(CAT_ON ? ['/templates/'] : []), '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
+const PAGES = ['/', '/websites/', ...['whatsapp-assistant', 'review-care', 'bundle'].filter(SHOWN).map(s => `/${s}/`), ...(CAT_ON ? ['/templates/'] : []), '/industries/', '/industries/sarees/', '/quote/', '/about/', '/contact/', '/refund.html', '/terms.html', '/privacy.html'];
 console.log('template catalogue:', CAT_ON ? 'ON' : 'OFF (awaiting sign-off)');
 const WA_NUMBER = '919035699022';
 const results = [];
@@ -134,6 +134,42 @@ for (const p of PAGES) {
   await d.ctx.close();
   const nojs = await newPage(390, { javaScriptEnabled: false }); await nojs.page.goto(BASE + '/');
   rec('menu', 'no-JS: nav links still reachable', await nojs.page.locator('#primary-nav a').first().isVisible());
+  await nojs.ctx.close();
+}
+
+// ---------- 3c. Guided quote request ----------
+{
+  const { ctx, page } = await newPage(390);
+  let opened = null;
+  await page.exposeFunction('__qaOpen', u => { opened = u; });
+  await page.addInitScript(() => { window.open = (u) => { window.__qaOpen(u); return null; }; });
+  await page.goto(BASE + '/quote/?industry=sarees&package=premium&template=tr-sal-01-luxe-salon');
+  const visibleSets = () => page.locator('#quote-form fieldset:visible').count();
+  rec('quote', 'one step visible at a time', await visibleSets() === 1);
+  rec('quote', 'prefill: industry from link', await page.locator('input[name=industry][data-key=sarees]').isChecked());
+  rec('quote', 'prefill: package from link', await page.locator('input[name=package][data-key=premium]').isChecked());
+  rec('quote', 'prefill: chosen design shown', await page.locator('[data-template-name]').textContent() === 'tr-sal-01-luxe-salon');
+  await page.click('[data-next]');
+  rec('quote', 'blocks Next when required answers missing', await page.locator('[data-step-error]').isVisible() && await page.locator('fieldset[data-step="1"]').isVisible());
+  await page.fill('#q-name', 'QA Test Silks'); await page.fill('#q-city', 'Bengaluru');
+  await page.click('[data-next]'); await page.click('[data-next]');
+  await page.check('input[name=need][value="A new website"]');
+  await page.click('[data-next]'); await page.click('[data-next]');
+  await page.click('[data-next]');
+  rec('quote', 'reaches the review step', await page.locator('fieldset[data-step="6"]').isVisible());
+  const sum = await page.locator('[data-summary]').textContent();
+  rec('quote', 'review shows the answers', sum.includes('QA Test Silks') && sum.includes('Sarees or textiles') && sum.includes('Premium website'));
+  rec('quote', 'progress label updates', (await page.locator('[data-step-label]').textContent()) === 'Step 6 of 6');
+  await page.click('[data-back]');
+  rec('quote', 'Back returns a step', await page.locator('fieldset[data-step="5"]').isVisible());
+  await page.click('[data-next]'); await page.click('[data-send]');
+  const u = opened ? new URL(opened) : null;
+  rec('quote', 'send opens WhatsApp only (nothing posted)', !!u && u.host === 'wa.me' && u.pathname === '/919035699022' && u.searchParams.get('text').includes('QA Test Silks'));
+  const mail = await page.locator('[data-email]').getAttribute('href');
+  rec('quote', 'email alternative carries the answers', mail.startsWith('mailto:tidyridge.briefs@tidyridge.in') && decodeURIComponent(mail).includes('QA Test Silks'));
+  await ctx.close();
+  const nojs = await newPage(390, { javaScriptEnabled: false }); await nojs.page.goto(BASE + '/quote/');
+  rec('quote', 'no-JS: contact alternatives visible', await nojs.page.locator('noscript').count() === 1 && await nojs.page.locator('fieldset').first().isVisible());
   await nojs.ctx.close();
 }
 

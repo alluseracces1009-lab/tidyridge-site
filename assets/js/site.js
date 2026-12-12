@@ -193,10 +193,92 @@
     var covering = new Set();
     var setFab = function () { fab.classList.toggle("away", covering.size > 0 || (nav && nav.classList.contains("open"))); fab.setAttribute("aria-hidden", String(fab.classList.contains("away"))); fab.tabIndex = fab.classList.contains("away") ? -1 : 0; };
     var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? covering.add(e.target) : covering.delete(e.target); }); setFab(); }, { rootMargin: "0px 0px -40px 0px" });
-    $$(".site-footer, .final-cta, .cta-band, .audit-card, #audit-form").forEach(function (n) { fio.observe(n); });
+    $$(".site-footer, .final-cta, .cta-band, .audit-card, #audit-form, #quote-form").forEach(function (n) { fio.observe(n); });
     var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? covering.add(e.target) : covering.delete(e.target); }); setFab(); });
     fabWatch = function (n) { cio.observe(n); }; // template cards (no bottom inset: the button sits there), added once the catalogue renders
     if (toggle) toggle.addEventListener("click", function () { setTimeout(setFab, 0); });
+  }
+
+  /* ---------- Guided quote request (/quote/) ----------
+     Steps through the fieldsets, then builds a WhatsApp message the visitor sends
+     themselves. Nothing is stored or sent by this page. */
+  var qf = doc.getElementById("quote-form");
+  if (qf && qf.hasAttribute("data-stepper")) {
+    var steps = $$("fieldset[data-step]", qf);
+    var cur = 0;
+    var label = qf.querySelector("[data-step-label]");
+    var fill = qf.querySelector("[data-step-fill]");
+    var err = qf.querySelector("[data-step-error]");
+    var back = qf.querySelector("[data-back]");
+    var next = qf.querySelector("[data-next]");
+    var send = qf.querySelector("[data-send]");
+    var mail = qf.querySelector("[data-email]");
+    var summary = qf.querySelector("[data-summary]");
+    var val = function (name) {
+      var els = qf.elements[name];
+      if (!els) return "";
+      if (els.length !== undefined && els.tagName !== "SELECT") {
+        for (var i = 0; i < els.length; i++) if (els[i].checked) return els[i].value;
+        return "";
+      }
+      return (els.value || "").trim();
+    };
+    var buildMsg = function () {
+      var ind = val("industry");
+      if (ind === "Other" && val("other")) ind = "Other: " + val("other");
+      var lines = [
+        "Hi Tidyridge! I'd like a website quote.",
+        "Business: " + val("business"),
+        "City or area: " + val("city"),
+        "Industry: " + ind,
+        "Need: " + val("need") + (val("link") ? " (" + val("link") + ")" : ""),
+        "Package: " + val("package")
+      ];
+      if (ctx.template) lines.push("Design: " + ctx.template);
+      lines.push("Logo: " + val("logo"), "Photos: " + val("photos"), "Prices: " + val("prices"), "Timing: " + val("when"));
+      return lines.join("\n");
+    };
+    var valid = function (fs) {
+      var ok = true;
+      $$("input[required]", fs).forEach(function (inp) {
+        if (inp.type === "radio") { if (!val(inp.name)) ok = false; }
+        else if (!inp.value.trim()) ok = false;
+      });
+      return ok;
+    };
+    var show = function (i, focus) {
+      cur = i;
+      steps.forEach(function (fs, j) { fs.classList.toggle("on", j === i); });
+      var last = i === steps.length - 1;
+      if (label) label.textContent = "Step " + (i + 1) + " of " + steps.length;
+      if (fill) fill.style.width = ((i + 1) / steps.length * 100) + "%";
+      back.hidden = i === 0; next.hidden = last; send.hidden = !last; if (mail) mail.hidden = !last;
+      err.hidden = true;
+      if (last) {
+        var msg = buildMsg();
+        summary.textContent = msg;
+        if (mail) mail.href = "mailto:tidyridge.briefs@tidyridge.in?subject=" + encodeURIComponent("Website quote request") + "&body=" + encodeURIComponent(msg);
+      }
+      if (focus) { var lg = steps[i].querySelector("legend"); if (lg) { lg.tabIndex = -1; lg.focus(); } }
+    };
+    next.addEventListener("click", function () {
+      if (!valid(steps[cur])) { err.hidden = false; var f = steps[cur].querySelector("input[required]"); if (f) f.focus(); return; }
+      show(cur + 1, true);
+    });
+    back.addEventListener("click", function () { show(cur - 1, true); });
+    qf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.open(waUrl(buildMsg()), "_blank", "noopener");
+    });
+    /* Prefill from links such as /quote/?industry=sarees&package=premium&template=tr-sal-01-luxe-salon */
+    var ind = (params.get("industry") || "").toLowerCase();
+    if (SLUG.test(ind)) $$("input[name=industry][data-key]", qf).forEach(function (r) { if (r.getAttribute("data-key") === ind) r.checked = true; });
+    if (ctx.package) $$("input[name=package][data-key]", qf).forEach(function (r) { if (r.getAttribute("data-key") === ctx.package) r.checked = true; });
+    if (ctx.template) {
+      var tn = qf.querySelector("[data-template-note]"), tb = qf.querySelector("[data-template-name]");
+      if (tn && tb) { tb.textContent = ctx.template; tn.hidden = false; }
+    }
+    show(0, false);
   }
 
   /* ---------- Gentle reveal ---------- */

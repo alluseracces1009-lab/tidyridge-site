@@ -44,13 +44,15 @@ const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 const SHOWN = svc => READY[svc] !== 'hidden'; // paused services stay in the code but leave the public site
 const SITE_ONLY = !['whatsapp-assistant', 'review-care', 'bundle'].some(SHOWN); // websites-only positioning
 const NAV = [
-  ['/websites/', 'Websites'],
+  ...(CATALOGUE_ON ? [['/templates/', 'Work']] : []),
+  ['/industries/', 'Industries'],
+  ['/industries/sarees/', 'Sarees'],
+  ['/websites/', 'Packages'],
   ...(SHOWN('whatsapp-assistant') ? [['/whatsapp-assistant/', 'WhatsApp Assistant']] : []),
   ...(SHOWN('review-care') ? [['/review-care/', 'Review Care']] : []),
   ...(SHOWN('bundle') ? [['/bundle/', 'Bundle']] : []),
-  ['/#pricing', 'Pricing'],
+  ['/#process', 'Process'],
   ['/about/', 'About'],
-  ...(CATALOGUE_ON ? [['/templates/', 'Browse Designs']] : []),
 ];
 
 const ICONS = {
@@ -78,7 +80,7 @@ const ICONS = {
 };
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`).join('')}</svg>`;
 const icon = (name, cls = 'ico') => { if (!ICONS[name]) throw new Error(`unknown icon ${name}`); return `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`; };
-const mark = `<svg class="mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#177D70"/><rect x="9" y="17" width="4" height="7" rx="2" fill="#8FD9C8"/><rect x="14" y="13" width="4" height="11" rx="2" fill="#C6A36A"/><rect x="19" y="8" width="4" height="16" rx="2" fill="#fff"/></svg>`;
+const mark = `<svg class="mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#A3301F"/><rect x="9" y="17" width="4" height="7" rx="2" fill="#F0C2AC"/><rect x="14" y="13" width="4" height="11" rx="2" fill="#F3EEE4"/><rect x="19" y="8" width="4" height="16" rx="2" fill="#fff"/></svg>`;
 
 function webpSize(file) {
   const b = fs.readFileSync(file);
@@ -118,7 +120,6 @@ function layout(meta, body) {
   const ld = [meta.path === '/' ? org : null, ...(meta.jsonld || [])].filter(Boolean)
     .map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   const navLinks = NAV.map(([href, label]) => `<li><a href="${href}"${meta.nav === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
-  const demoMsg = "Hi Tidyridge! I'd like to request a free demo for my business.";
   const refresh = meta.redirect ? `<meta http-equiv="refresh" content="0; url=${meta.redirect}">\n` : '';
   return `<!DOCTYPE html>
 <html lang="en-IN">
@@ -127,12 +128,13 @@ function layout(meta, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${refresh}<title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.description)}">
-${robots}${canonical}<meta name="theme-color" content="#092B25">
+${robots}${canonical}<meta name="theme-color" content="#1A1612">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${VERSION}">
+<link rel="stylesheet" href="/assets/css/studio.css?v=${VERSION}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tidyridge">
 <meta property="og:title" content="${esc(meta.ogTitle || meta.title)}">
@@ -154,7 +156,7 @@ ${sprite}
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Tidyridge home">${mark}<span translate="no">Tidyridge</span></a>
     <nav class="primary" id="primary-nav" aria-label="Main"><ul>${navLinks}</ul></nav>
-    <a class="btn btn-gold btn-sm head-cta" aria-label="Request a demo on WhatsApp" href="${waLink(demoMsg)}" data-wa="${esc(demoMsg)}" target="_blank" rel="noopener">${icon('wa')}<span>Request a Demo</span></a>
+    <a class="btn btn-gold btn-sm head-cta" href="/quote/"><span>Get a Quote</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
   </div>
 </header>
@@ -170,7 +172,10 @@ ${body.trim()}
       <p class="small">Photographs are AI-generated illustrations (OpenAI). Website previews show real Tidyridge templates with fictional demo businesses.</p>
     </div>
     <nav aria-label="Services"><h2 class="foot-h">Services</h2><ul>
-      <li><a href="/websites/">Business websites</a></li>
+      <li><a href="/websites/">Website packages</a></li>
+      <li><a href="/industries/">Websites by industry</a></li>
+      <li><a href="/industries/sarees/">Saree and textile websites</a></li>
+      <li><a href="/quote/">Get a quote</a></li>
 ${SHOWN('whatsapp-assistant') ? '\n      <li><a href="/whatsapp-assistant/">WhatsApp enquiry assistant</a></li>' : ''}${SHOWN('review-care') ? '\n      <li><a href="/review-care/">Google Review Care</a></li>' : ''}${SHOWN('bundle') ? '\n      <li><a href="/bundle/">The Business Bundle</a></li>' : ''}${CATALOGUE_ON ? '\n      <li><a href="/templates/">Browse designs</a></li>' : ''}
     </ul></nav>
     <nav aria-label="Company"><h2 class="foot-h">Company</h2><ul>
