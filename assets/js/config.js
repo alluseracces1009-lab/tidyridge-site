@@ -37,8 +37,8 @@ window.TIDYRIDGE_CONFIG = {
   },
 
   readiness: {
-    "website-starter": "interest",     // delivery process being finalised
-    "website-premium": "interest",     // delivery process being finalised
+    "website-starter": "available",    // founder opened website orders, 12 Dec 2026 (payment by private link per quote)
+    "website-premium": "available",    // founder opened website orders, 12 Dec 2026 (payment by private link per quote)
     "whatsapp-assistant": "interest",  // backend MVP tested locally only, not deployed or live-verified: enquiry-only, never paid
     "review-care": "available",        // enquiries open; paid activation stays off until readiness is verified
     "bundle": "interest"               // blocked until the assistant exists: enquiry-only, never paid
@@ -101,7 +101,7 @@ window.TIDYRIDGE_CONFIG = {
     /* OFF until the founder signs off the Luxe Salon demo. While off, the
        /templates/ page and links are not built and the publish step leaves
        templates/ out of the website (the imported files stay ready in git). */
-    enabled: false,
+    enabled: true,
     url: "/templates/catalogue.json",
     /* Founder-approved templates for the public site. build/import_factory.py
        publishes only ids listed here whose factory status is "demo-ready". */
